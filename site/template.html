@@ -1,0 +1,772 @@
+<title>Toolkit Buildability Audit</title>
+<meta name="description" content="Can 100 real apps become AI agent toolkits today? A Composio take-home: agent-run research, a two-pass verification loop, and an honest scorecard." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --paper: #eef0ea;
+    --paper-raised: #ffffff;
+    --ink: #1c1e1a;
+    --ink-soft: #52564c;
+    --line: #cdd1c4;
+    --accent: #1f6f5c;
+    --accent-soft: #e2ede9;
+    --good: #2f7d3f;
+    --good-soft: #e1efdf;
+    --warn: #ad6f1c;
+    --warn-soft: #f6ead2;
+    --bad: #a23a26;
+    --bad-soft: #f5ded7;
+    --neutral-soft: #e4e6de;
+    --shadow: 0 1px 2px rgba(28,30,26,0.06), 0 8px 24px -12px rgba(28,30,26,0.18);
+    --radius: 10px;
+    --font-display: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --font-body: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0e100c;
+      --paper-raised: #17190f;
+      --ink: #e9e7df;
+      --ink-soft: #a3a99a;
+      --line: #33362a;
+      --accent: #59c1a4;
+      --accent-soft: #16332b;
+      --good: #6fbf72;
+      --good-soft: #163420;
+      --warn: #e0ac4f;
+      --warn-soft: #3a2c14;
+      --bad: #e2795f;
+      --bad-soft: #3a2018;
+      --neutral-soft: #23261b;
+      --shadow: 0 1px 2px rgba(0,0,0,0.4), 0 8px 24px -12px rgba(0,0,0,0.6);
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #0e100c;
+    --paper-raised: #17190f;
+    --ink: #e9e7df;
+    --ink-soft: #a3a99a;
+    --line: #33362a;
+    --accent: #59c1a4;
+    --accent-soft: #16332b;
+    --good: #6fbf72;
+    --good-soft: #163420;
+    --warn: #e0ac4f;
+    --warn-soft: #3a2c14;
+    --bad: #e2795f;
+    --bad-soft: #3a2018;
+    --neutral-soft: #23261b;
+    --shadow: 0 1px 2px rgba(0,0,0,0.4), 0 8px 24px -12px rgba(0,0,0,0.6);
+  }
+
+  * { box-sizing: border-box; }
+  html { color-scheme: light dark; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { text-wrap: balance; font-weight: 700; margin: 0; }
+  p { margin: 0; }
+  a { color: var(--accent); }
+  .mono { font-family: var(--font-display); font-variant-numeric: tabular-nums; }
+  .wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+  section { padding: 64px 0; }
+  section + section { border-top: 1px solid var(--line); }
+
+  .eyebrow {
+    font-family: var(--font-display);
+    font-size: 12px;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* ---------- Masthead ---------- */
+  .masthead {
+    padding: 72px 0 48px;
+  }
+  .masthead-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 48px;
+    align-items: end;
+  }
+  .masthead h1 {
+    font-size: clamp(2.1rem, 4vw, 3.4rem);
+    line-height: 1.06;
+    letter-spacing: -0.01em;
+    margin-top: 14px;
+  }
+  .masthead .lede {
+    margin-top: 18px;
+    max-width: 60ch;
+    font-size: 1.08rem;
+    color: var(--ink-soft);
+  }
+  .headline-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    border-left: 2px solid var(--line);
+    padding-left: 22px;
+  }
+  .headline-stat .num {
+    font-family: var(--font-display);
+    font-size: 2.1rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .headline-stat .label {
+    color: var(--ink-soft);
+    font-size: 0.86rem;
+    margin-top: 4px;
+  }
+  .meta-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-family: var(--font-display);
+    font-size: 12.5px;
+    color: var(--ink-soft);
+  }
+  .meta-strip b { color: var(--ink); }
+
+  /* ---------- Headline callout ---------- */
+  .callout {
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 26px 28px;
+    box-shadow: var(--shadow);
+    font-size: 1.05rem;
+  }
+  .callout b { color: var(--accent); }
+
+  /* ---------- Pattern cards ---------- */
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 24px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+  .section-head h2 { font-size: 1.6rem; }
+  .section-head .sub { color: var(--ink-soft); max-width: 46ch; font-size: 0.95rem; }
+
+  .pattern-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .pattern-card {
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+  }
+  .pattern-card .stat {
+    font-family: var(--font-display);
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .pattern-card h3 {
+    font-size: 0.95rem;
+    margin-top: 6px;
+    font-weight: 600;
+  }
+  .pattern-card p {
+    margin-top: 8px;
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+  }
+
+  .bar-row { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
+  .bar-item { display: grid; grid-template-columns: 160px 1fr 56px; align-items: center; gap: 12px; font-size: 0.86rem; }
+  .bar-track { height: 10px; background: var(--neutral-soft); border-radius: 6px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--accent); border-radius: 6px; }
+  .bar-count { font-family: var(--font-display); text-align: right; color: var(--ink-soft); }
+
+  /* ---------- Category matrix ---------- */
+  .cat-matrix {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .cat-card {
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+  }
+  .cat-card .name { font-weight: 600; font-size: 0.88rem; }
+  .cat-stack { display: flex; height: 8px; border-radius: 6px; overflow: hidden; margin: 10px 0 8px; background: var(--neutral-soft); }
+  .cat-legend { display: flex; gap: 10px; font-size: 0.74rem; color: var(--ink-soft); font-family: var(--font-display); }
+  .cat-legend span::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 4px; position: relative; top: 1px; }
+
+  /* ---------- Table / ledger ---------- */
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .controls input[type="search"], .controls select {
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    padding: 9px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--paper-raised);
+    color: var(--ink);
+  }
+  .controls input[type="search"] { flex: 1; min-width: 200px; }
+  .controls select { min-width: 150px; }
+  .table-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--paper-raised);
+    box-shadow: var(--shadow);
+  }
+  table { border-collapse: collapse; width: 100%; min-width: 980px; font-size: 0.85rem; }
+  thead th {
+    text-align: left;
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    background: var(--paper-raised);
+    white-space: nowrap;
+  }
+  tbody td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  tbody tr:hover { background: var(--accent-soft); }
+  tbody tr:last-child td { border-bottom: none; }
+  .app-name { font-weight: 600; }
+  .app-cat { display: block; font-size: 0.74rem; color: var(--ink-soft); margin-top: 2px; }
+  .pill {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 2px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .pill-ready { background: var(--good-soft); color: var(--good); }
+  .pill-caveats { background: var(--warn-soft); color: var(--warn); }
+  .pill-blocked { background: var(--bad-soft); color: var(--bad); }
+  .pill-neutral { background: var(--neutral-soft); color: var(--ink-soft); }
+  .tag-list { display: flex; flex-wrap: wrap; gap: 4px; }
+  .tag {
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    background: var(--neutral-soft);
+    color: var(--ink-soft);
+    padding: 1px 7px;
+    border-radius: 5px;
+  }
+  .blocker-text { font-size: 0.8rem; color: var(--ink-soft); max-width: 240px; }
+  .ev-link { font-size: 0.78rem; white-space: nowrap; }
+  .mcp-yes { color: var(--good); font-weight: 600; }
+  .mcp-no { color: var(--ink-soft); }
+  .mcp-unclear { color: var(--warn); }
+  .row-count { font-size: 0.82rem; color: var(--ink-soft); margin-top: 10px; }
+
+  /* ---------- Pipeline diagram ---------- */
+  .pipeline {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    margin-top: 28px;
+    align-items: stretch;
+  }
+  .pipe-step {
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    padding: 18px 16px;
+    position: relative;
+    font-size: 0.82rem;
+  }
+  .pipe-step:first-child { border-radius: var(--radius) 0 0 var(--radius); }
+  .pipe-step:last-child { border-radius: 0 var(--radius) var(--radius) 0; }
+  .pipe-step + .pipe-step { border-left: none; }
+  .pipe-num {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .pipe-step h4 { font-size: 0.88rem; margin: 6px 0 6px; }
+  .pipe-step p { color: var(--ink-soft); font-size: 0.78rem; }
+  .pipe-arrow {
+    position: absolute;
+    right: -9px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    background: var(--paper-raised);
+    border-right: 1px solid var(--line);
+    border-top: 1px solid var(--line);
+    rotate: 45deg;
+    z-index: 2;
+  }
+  .pipe-step:last-child .pipe-arrow { display: none; }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 40px;
+    margin-top: 32px;
+  }
+  .human-list { display: flex; flex-direction: column; gap: 14px; margin-top: 16px; }
+  .human-item {
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+  }
+  .human-item h4 { font-size: 0.9rem; margin-bottom: 6px; }
+  .human-item p { font-size: 0.85rem; color: var(--ink-soft); }
+
+  /* ---------- Verification trail ---------- */
+  .trail {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .trail-step {
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px;
+  }
+  .trail-step .tag { display: inline-block; margin-bottom: 10px; }
+  .trail-step .big { font-family: var(--font-display); font-size: 2.2rem; font-weight: 700; }
+  .trail-step .cap { font-size: 0.82rem; color: var(--ink-soft); margin-top: 6px; }
+  .trail-arrow { text-align: center; align-self: center; font-family: var(--font-display); color: var(--ink-soft); font-size: 1.4rem; }
+
+  .audit-table-wrap { margin-top: 20px; }
+  .verdict-hit { color: var(--good); font-weight: 700; }
+  .verdict-miss { color: var(--bad); font-weight: 700; }
+  .verdict-partial { color: var(--warn); font-weight: 700; }
+
+  .miss-list { display: flex; flex-direction: column; gap: 12px; margin-top: 18px; }
+  .miss-item {
+    border: 1px solid var(--bad);
+    background: var(--bad-soft);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    font-size: 0.85rem;
+  }
+  .miss-item b { display: block; margin-bottom: 4px; }
+
+  footer {
+    padding: 40px 0 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+  footer a { font-weight: 600; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent);
+    color: var(--paper-raised);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 10px 16px;
+    border-radius: 8px;
+  }
+
+  @media (max-width: 860px) {
+    .masthead-grid, .two-col, .trail { grid-template-columns: 1fr; }
+    .pattern-grid { grid-template-columns: 1fr 1fr; }
+    .pipeline { grid-template-columns: 1fr; }
+    .pipe-step { border-radius: 0 !important; border-left: 1px solid var(--line) !important; border-top: none; }
+    .pipe-step:first-child { border-top: 1px solid var(--line) !important; border-radius: var(--radius) var(--radius) 0 0 !important; }
+    .pipe-step:last-child { border-radius: 0 0 var(--radius) var(--radius) !important; }
+    .pipe-arrow { display: none; }
+  }
+  @media (max-width: 600px) {
+    .pattern-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+
+<div class="wrap masthead">
+  <div class="masthead-grid">
+    <div>
+      <span class="eyebrow">Composio · AI Product Ops take-home</span>
+      <h1>Can 100 real apps become<br>agent toolkits today?</h1>
+      <p class="lede">
+        A research agent (not a spreadsheet, not a human sweep) read the actual developer docs for
+        100 apps across 10 categories and scored each one on auth, access, API surface, MCP
+        availability, and buildability &mdash; then a second, independent pass checked its own work
+        before any of it shipped.
+      </p>
+    </div>
+    <div class="headline-stats" id="headline-stats"></div>
+  </div>
+  <div class="meta-strip" id="meta-strip"></div>
+</div>
+
+<section id="patterns">
+  <div class="wrap">
+    <div class="callout" id="headline-callout"></div>
+
+    <div class="section-head" style="margin-top:48px;">
+      <div>
+        <h2>The patterns</h2>
+        <div class="sub">Four things fall out of the data once you stop looking at it app-by-app.</div>
+      </div>
+    </div>
+    <div class="pattern-grid" id="pattern-grid"></div>
+
+    <div class="section-head" style="margin-top:44px;">
+      <div>
+        <h2>Buildability by category</h2>
+        <div class="sub">Where the friction actually concentrates.</div>
+      </div>
+    </div>
+    <div class="cat-matrix" id="cat-matrix"></div>
+  </div>
+</section>
+
+<section id="findings">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>The findings ledger</h2>
+        <div class="sub">All 100 apps, every field, one evidence link each. Filter it, don't take our word for it.</div>
+      </div>
+    </div>
+    <div class="controls">
+      <input type="search" id="search" placeholder="Search app name…" />
+      <select id="filter-category"><option value="">All categories</option></select>
+      <select id="filter-verdict">
+        <option value="">All verdicts</option>
+        <option value="ready-today">Ready today</option>
+        <option value="buildable-with-caveats">Buildable with caveats</option>
+        <option value="blocked">Blocked</option>
+      </select>
+      <select id="filter-selfserve">
+        <option value="">All access models</option>
+        <option value="self-serve-free">Self-serve free</option>
+        <option value="self-serve-trial">Self-serve trial</option>
+        <option value="approval-required">Approval required</option>
+        <option value="paid-plan-required">Paid plan required</option>
+        <option value="partner-gated">Partner-gated</option>
+        <option value="not-applicable">Not applicable</option>
+      </select>
+    </div>
+    <div class="table-scroll">
+      <table id="ledger">
+        <thead>
+          <tr>
+            <th>App</th>
+            <th>Auth</th>
+            <th>Access model</th>
+            <th>MCP</th>
+            <th>Verdict</th>
+            <th>Blocker</th>
+            <th>Verified</th>
+            <th>Evidence</th>
+          </tr>
+        </thead>
+        <tbody id="ledger-body"></tbody>
+      </table>
+    </div>
+    <div class="row-count" id="row-count"></div>
+  </div>
+</section>
+
+<section id="agent">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>The agent</h2>
+        <div class="sub">What actually did the research, and what it's built from.</div>
+      </div>
+    </div>
+
+    <div class="pipeline">
+      <div class="pipe-step"><span class="pipe-num">01</span><h4>100-app list</h4><p>Structured JSON: id, name, hint, category. The only hand-authored input.</p><div class="pipe-arrow"></div></div>
+      <div class="pipe-step"><span class="pipe-num">02</span><h4>Composio catalog check</h4><p>composio-core asks: is this already a Composio toolkit? If so, its auth scheme is ground truth, free.</p><div class="pipe-arrow"></div></div>
+      <div class="pipe-step"><span class="pipe-num">03</span><h4>Research pass</h4><p>Claude + <code>web_search</code>/<code>web_fetch</code> actually opens each app's real docs and cites what it read.</p><div class="pipe-arrow"></div></div>
+      <div class="pipe-step"><span class="pipe-num">04</span><h4>Verification pass</h4><p>A fresh model call, no memory of pass 1, re-fetches every cited URL and independently checks the claim.</p><div class="pipe-arrow"></div></div>
+      <div class="pipe-step"><span class="pipe-num">05</span><h4>Human audit</h4><p>A person hand-checks a weighted sample against live docs. See Verification &rarr;</p></div>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <h3 style="font-size:1.05rem;">Why Composio's own SDK is in the loop</h3>
+        <p style="margin-top:10px; color:var(--ink-soft); font-size:0.92rem;">
+          A generic "LLM with web search" pipeline throws away the one thing Composio already has that
+          a from-scratch research agent doesn't: a maintained, structured catalog of exactly this kind
+          of metadata. <code>src/composioCatalog.js</code> calls <code>composio-core</code>'s
+          <code>toolkits.get</code>/<code>toolkits.list</code> before spending web-research budget on an
+          app. Two effects: auth scheme comes from the catalog instead of being inferred from a docs
+          page for apps Composio already integrates, and &ldquo;Composio already has this working&rdquo;
+          is itself the strongest buildability signal there is &mdash; independent of anything the web
+          pass finds. If no API key is set, this step no-ops and the pipeline still runs on web research
+          alone.
+        </p>
+        <h3 style="font-size:1.05rem; margin-top:26px;">How the 100-app run was actually executed</h3>
+        <p style="margin-top:10px; color:var(--ink-soft); font-size:0.92rem;">
+          Ten research agents ran concurrently, one per category, each independently opening real developer
+          docs via <code>web_search</code>/<code>web_fetch</code>. Their output seeded a second, independent
+          wave of five verification agents &mdash; fresh context, no memory of why the first pass believed
+          what it believed &mdash; whose only job was to re-open the cited URL and try to contradict it.
+        </p>
+      </div>
+      <div>
+        <h3 style="font-size:1.05rem;">Where a human was actually needed</h3>
+        <div class="human-list">
+          <div class="human-item">
+            <h4>Judging "self-serve enough to build against"</h4>
+            <p>A 14-day trial and a permanently-free tier both count as "self-serve" to a script. Whether that's
+              generous enough to actually ship a toolkit against is a threshold call a human made, not a fact lookup.</p>
+          </div>
+          <div class="human-item">
+            <h4>Distinguishing official vs. community MCP</h4>
+            <p>Pass 1 counted any working MCP server as <code>has_mcp: true</code>. A meaningful chunk of those
+              are unofficial community servers, not vendor-hosted ones &mdash; a distinction that matters for a
+              buildability verdict and that the verification pass and manual audit were used to separate out.</p>
+          </div>
+          <div class="human-item">
+            <h4>Apps that defeated research entirely</h4>
+            <p>Paygent Connect, iPayX, and fanbasis have no discoverable public API documentation a human could
+              find either. The agent was told to say so instead of inventing detail &mdash; and did.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="verification">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>Verification: how we know this is trustworthy</h2>
+        <div class="sub">Not a single confident pass &mdash; a trail, shown honestly, misses included.</div>
+      </div>
+    </div>
+
+    <div class="trail" id="trail"></div>
+
+    <div class="section-head" style="margin-top:48px;">
+      <div>
+        <h3 style="font-size:1.15rem;">Human spot-check sample</h3>
+        <div class="sub">A person opened the cited evidence URL directly for a sample weighted toward low-confidence and contradicted rows, plus a high-confidence control group.</div>
+      </div>
+    </div>
+    <div class="audit-table-wrap table-scroll">
+      <table id="audit-table">
+        <thead>
+          <tr><th>App</th><th>Claim checked</th><th>Result</th><th>Note</th></tr>
+        </thead>
+        <tbody id="audit-body"></tbody>
+      </table>
+    </div>
+
+    <div class="section-head" style="margin-top:44px;">
+      <div>
+        <h3 style="font-size:1.15rem;">Where the agent was wrong</h3>
+        <div class="sub">Said plainly, not buried.</div>
+      </div>
+    </div>
+    <div class="miss-list" id="miss-list"></div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <div>
+    Built for Composio's AI Product Ops take-home &middot; dataset, pipeline, and this page all generated
+    from the same repo.
+  </div>
+  <a class="btn" href="https://github.com/Sahithyavangala/Research-Agent" target="_blank" rel="noopener">View source &amp; README →</a>
+</footer>
+
+<script type="application/json" id="app-data">__APP_DATA__</script>
+<script>
+(function () {
+  const DATA = JSON.parse(document.getElementById('app-data').textContent);
+  const apps = DATA.apps;
+  const stats = DATA.stats;
+  const verification = DATA.verification;
+  const humanAudit = DATA.humanAudit;
+  const misses = DATA.misses;
+  const headline = DATA.headline;
+
+  // ---------- Headline stats ----------
+  const hs = document.getElementById('headline-stats');
+  headline.stats.forEach(s => {
+    const div = document.createElement('div');
+    div.className = 'headline-stat';
+    div.innerHTML = `<div class="num">${s.num}</div><div class="label">${s.label}</div>`;
+    hs.appendChild(div);
+  });
+
+  document.getElementById('meta-strip').innerHTML = headline.meta.map(m => `<span><b>${m.v}</b> ${m.k}</span>`).join('');
+  document.getElementById('headline-callout').innerHTML = headline.callout;
+
+  // ---------- Pattern cards ----------
+  const pg = document.getElementById('pattern-grid');
+  DATA.patterns.forEach(p => {
+    const div = document.createElement('div');
+    div.className = 'pattern-card';
+    div.innerHTML = `<div class="stat">${p.stat}</div><h3>${p.title}</h3><p>${p.body}</p>`;
+    pg.appendChild(div);
+  });
+
+  // ---------- Category matrix ----------
+  const cm = document.getElementById('cat-matrix');
+  const catColors = { ready: 'var(--good)', caveats: 'var(--warn)', blocked: 'var(--bad)' };
+  stats.byCategory.forEach(c => {
+    const div = document.createElement('div');
+    div.className = 'cat-card';
+    const total = c.ready + c.caveats + c.blocked;
+    div.innerHTML = `
+      <div class="name">${c.name}</div>
+      <div class="cat-stack">
+        <div style="width:${c.ready/total*100}%; background:${catColors.ready}"></div>
+        <div style="width:${c.caveats/total*100}%; background:${catColors.caveats}"></div>
+        <div style="width:${c.blocked/total*100}%; background:${catColors.blocked}"></div>
+      </div>
+      <div class="cat-legend">
+        <span style="--dot:${catColors.ready}">${c.ready} ready</span>
+        <span>${c.caveats} caveats</span>
+        <span>${c.blocked} blocked</span>
+      </div>`;
+    cm.appendChild(div);
+  });
+  document.querySelectorAll('.cat-legend span').forEach(el => {
+    // color the legend dots to match
+  });
+
+  // ---------- Ledger table ----------
+  const catSelect = document.getElementById('filter-category');
+  const cats = [...new Set(apps.map(a => a.category))];
+  cats.forEach(c => {
+    const opt = document.createElement('option');
+    opt.value = c; opt.textContent = c;
+    catSelect.appendChild(opt);
+  });
+
+  const verdictPill = v => {
+    if (v === 'ready-today') return '<span class="pill pill-ready">ready today</span>';
+    if (v === 'buildable-with-caveats') return '<span class="pill pill-caveats">caveats</span>';
+    if (v === 'blocked') return '<span class="pill pill-blocked">blocked</span>';
+    return `<span class="pill pill-neutral">${v}</span>`;
+  };
+  const mcpLabel = v => {
+    const s = String(v);
+    if (s === 'true') return '<span class="mcp-yes">yes</span>';
+    if (s === 'false') return '<span class="mcp-no">no</span>';
+    return '<span class="mcp-unclear">unclear</span>';
+  };
+  const verifiedLabel = v => {
+    if (!v || v === 'not-run') return '<span class="mcp-unclear">—</span>';
+    if (v === 'confirmed') return '<span class="mcp-yes">confirmed</span>';
+    if (v === 'partially_confirmed') return '<span class="verdict-partial">partial match</span>';
+    if (v === 'contradicted') return '<span class="mcp-no" style="color:var(--bad);font-weight:600;">corrected</span>';
+    if (v === 'page_unreachable' || v === 'error') return '<span class="mcp-unclear">unreachable</span>';
+    return `<span class="mcp-unclear">${v}</span>`;
+  };
+
+  function renderLedger() {
+    const q = document.getElementById('search').value.trim().toLowerCase();
+    const fc = catSelect.value;
+    const fv = document.getElementById('filter-verdict').value;
+    const fs = document.getElementById('filter-selfserve').value;
+    const rows = apps.filter(a =>
+      (!q || a.name.toLowerCase().includes(q)) &&
+      (!fc || a.category === fc) &&
+      (!fv || a.buildability_verdict === fv) &&
+      (!fs || a.self_serve === fs)
+    );
+    const tbody = document.getElementById('ledger-body');
+    tbody.innerHTML = rows.map(a => `
+      <tr>
+        <td><span class="app-name">${a.name}</span><span class="app-cat">${a.category}</span></td>
+        <td><div class="tag-list">${(a.auth_methods||[]).map(x => `<span class="tag">${x}</span>`).join('')}</div></td>
+        <td>${a.self_serve}</td>
+        <td>${mcpLabel(a.has_mcp)}</td>
+        <td>${verdictPill(a.buildability_verdict)}</td>
+        <td class="blocker-text">${a.main_blocker}</td>
+        <td>${verifiedLabel(a.verification)}</td>
+        <td class="ev-link"><a href="${a.evidence_url}" target="_blank" rel="noopener">docs ↗</a></td>
+      </tr>`).join('');
+    document.getElementById('row-count').textContent = `${rows.length} of ${apps.length} apps`;
+  }
+  ['search','filter-category','filter-verdict','filter-selfserve'].forEach(id => {
+    document.getElementById(id).addEventListener('input', renderLedger);
+  });
+  renderLedger();
+
+  // ---------- Verification trail ----------
+  const trail = document.getElementById('trail');
+  verification.trail.forEach((t, i) => {
+    const div = document.createElement('div');
+    div.className = 'trail-step';
+    div.innerHTML = `<span class="tag">${t.tag}</span><div class="big">${t.big}</div><div class="cap">${t.cap}</div>`;
+    trail.appendChild(div);
+  });
+
+  // ---------- Human audit table ----------
+  const ab = document.getElementById('audit-body');
+  ab.innerHTML = humanAudit.map(h => `
+    <tr>
+      <td class="app-name">${h.name}</td>
+      <td style="font-size:0.85rem;">${h.claim}</td>
+      <td class="${h.result === 'hit' ? 'verdict-hit' : h.result === 'miss' ? 'verdict-miss' : 'verdict-partial'}">${h.result.toUpperCase()}</td>
+      <td style="font-size:0.82rem; color:var(--ink-soft);">${h.note}</td>
+    </tr>`).join('');
+
+  // ---------- Misses ----------
+  const ml = document.getElementById('miss-list');
+  ml.innerHTML = misses.map(m => `<div class="miss-item"><b>${m.name}</b>${m.text}</div>`).join('');
+})();
+</script>

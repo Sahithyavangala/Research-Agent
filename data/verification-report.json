@@ -1,0 +1,918 @@
+[
+  {
+    "id": 1,
+    "name": "Salesforce",
+    "verdict": "partially_confirmed",
+    "notes": "Evidence page only documents OAuth2/Connected Apps flow. No mention of Basic Auth or Token on this page. MCP claim unverified (guessed official pages 404'd).",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 2,
+    "name": "HubSpot",
+    "verdict": "confirmed",
+    "notes": "Page describes OAuth, static access tokens, and Developer API Keys, matching claim. Independently confirmed HubSpot has two official MCP servers via developers.hubspot.com/mcp.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 3,
+    "name": "Pipedrive",
+    "verdict": "partially_confirmed",
+    "notes": "Page shows OAuth 2.0 and 'API Token' (x-api-token header), equivalent concept to API Key. Free-trial self-serve detail not mentioned on this page.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 4,
+    "name": "Attio",
+    "verdict": "partially_confirmed",
+    "notes": "Page describes API Key auth only (available on all plans), confirming self-serve-free; OAuth2 not mentioned anywhere on this page.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 5,
+    "name": "Twenty",
+    "verdict": "confirmed",
+    "notes": "Page confirms API Key and OAuth-based access, plus self-hosted/cloud options supporting free self-serve claim. No MCP mention on page, consistent with 'unclear' verdict.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 6,
+    "name": "Podio",
+    "verdict": "contradicted",
+    "notes": "Page confirms OAuth2 (4 flows) only. has_mcp='true' contradicts its own mcp_detail saying only third-party listings exist (no official server) — should be 'unclear'.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": "unclear"
+  },
+  {
+    "id": 7,
+    "name": "Zoho CRM",
+    "verdict": "partially_confirmed",
+    "notes": "Evidence URL is the API-limits page, not an auth page — doesn't address OAuth2 at all, though it does confirm the 5,000/day free-edition credit limit.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 8,
+    "name": "Close",
+    "verdict": "partially_confirmed",
+    "notes": "Page confirms API Key auth in detail and references OAuth as an alternative. 14-day trial/self-serve detail not mentioned on this specific page.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 9,
+    "name": "Copper",
+    "verdict": "partially_confirmed",
+    "notes": "Page confirms both API Key (token-based) and OAuth2.0, matching auth_methods. has_mcp='unclear' is consistent with no official server found.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 10,
+    "name": "DealCloud",
+    "verdict": "partially_confirmed",
+    "notes": "Page describes API Key auth only; OAuth2 not mentioned. Partner-gated self-serve claim is supported (references contacting admin/CSM for API permission).",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 11,
+    "name": "Zendesk",
+    "verdict": "contradicted",
+    "notes": "Page confirms OAuth, API Token, and Basic Auth (latter two deprecated/phased out). has_mcp='true' contradicts its own mcp_detail, which says the official MCP was only announced, not released — should be 'unclear'.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": "unclear"
+  },
+  {
+    "id": 12,
+    "name": "Intercom",
+    "verdict": "confirmed",
+    "notes": "Page confirms Access Tokens and OAuth. Independently verified mcp.intercom.com/mcp is a live endpoint (401 Unauthorized, consistent with a real authenticated MCP server).",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 13,
+    "name": "Freshdesk",
+    "verdict": "page_unreachable",
+    "notes": "evidence_url redirected to a Freshworks OAuth login page instead of the KB article content; could not verify claims from this URL.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 14,
+    "name": "Front",
+    "verdict": "confirmed",
+    "notes": "Page confirms API Tokens and OAuth (recommended for public integrations). mcp.frontapp.com/mcp independently returns 405 (live endpoint), consistent with official MCP claim.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 15,
+    "name": "Pylon",
+    "verdict": "partially_confirmed",
+    "notes": "Page describes only Bearer token auth; OAuth2 not mentioned on this API auth page (tied to the MCP server, not general API). mcp.usepylon.com returns 401, supporting a real MCP endpoint.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 16,
+    "name": "LiveAgent",
+    "verdict": "partially_confirmed",
+    "notes": "Page describes only API Key auth; OAuth2 is not mentioned anywhere on this page. Trial/plan API-access claim also not addressed here.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 17,
+    "name": "Plain",
+    "verdict": "confirmed",
+    "notes": "Page confirms Machine User + API Key auth flow exactly as claimed. mcp.plain.com/mcp independently returns 401 Unauthorized, consistent with a real official MCP server.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 18,
+    "name": "Help Scout",
+    "verdict": "contradicted",
+    "notes": "Page describes only OAuth 2.0 (Authorization Code + Client Credentials); no Basic Auth or API Key mentioned for this API. Also, MCP hostname is 'mcp-beta.helpscout.net', contradicting the 'GA' claim.",
+    "corrected_auth_methods": [
+      "OAuth2"
+    ],
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 19,
+    "name": "Gorgias",
+    "verdict": "partially_confirmed",
+    "notes": "Page confirms API Key (private apps) and OAuth2 (mandatory for public apps); Basic Auth is not mentioned anywhere on this page.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 20,
+    "name": "Gladly",
+    "verdict": "page_unreachable",
+    "notes": "evidence_url redirects to help.gladly.com/docs/... which itself returns 404. Could not verify auth methods or partner-gated claim.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 21,
+    "name": "Slack",
+    "verdict": "partially_confirmed",
+    "notes": "URL redirects to docs.slack.dev/authentication/. Confirms OAuth2 and token types but says nothing about free instant self-serve app creation/installation claimed in self_serve_detail.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 22,
+    "name": "Twilio",
+    "verdict": "partially_confirmed",
+    "notes": "Page confirms API Key auth only; no mention of Basic Auth/Token or trial signup. mcp.twilio.com and mcp.twilio.com/mcp both 404 — could not verify claimed first-party MCP hosting.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": "unclear"
+  },
+  {
+    "id": 23,
+    "name": "Zoho Cliq",
+    "verdict": "partially_confirmed",
+    "notes": "Page thoroughly documents OAuth2 flow but never mentions plain Token auth, nor confirms registration is free/approval-free as claimed.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 24,
+    "name": "Lark (Larksuite)",
+    "verdict": "partially_confirmed",
+    "notes": "Page describes access tokens and auth flow but assumes app already exists, never confirms free instant app_id/app_secret issuance. GitHub confirms official larksuite/lark-openapi-mcp.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 25,
+    "name": "Pumble",
+    "verdict": "confirmed",
+    "notes": "Page confirms API Key auth, addon available on all plans (including free), and instant in-app key generation — matches claim closely.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 26,
+    "name": "Discord",
+    "verdict": "partially_confirmed",
+    "notes": "Page confirms OAuth2 app registration and bot token existence, but doesn't state token generation is instant/free/no-review — inferred, not stated on this exact page.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 27,
+    "name": "Telegram",
+    "verdict": "partially_confirmed",
+    "notes": "Page confirms unique bot token issuance but doesn't state BotFather process is instant/free/approval-free — that detail lives in a linked page not fetched.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 28,
+    "name": "WhatsApp Business",
+    "verdict": "partially_confirmed",
+    "notes": "Page shows temporary access tokens and a 24-hour messaging window but never mentions Meta Business verification, phone registration, or template approval for production — core claim unsupported here.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 29,
+    "name": "Aircall",
+    "verdict": "partially_confirmed",
+    "notes": "Page covers only OAuth2 and confirms Tech Partner program credential gating, but never mentions Basic Auth, and doesn't mention a Professional-plan paywall.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 30,
+    "name": "Vonage",
+    "verdict": "partially_confirmed",
+    "notes": "Auth methods (API Key, Basic Auth, JWT) fully confirmed with instant key/secret on signup. However Vonage's public GitHub org shows no MCP-named repos, contradicting the official-MCP claim.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": "unclear"
+  },
+  {
+    "id": 31,
+    "name": "Google Ads",
+    "verdict": "confirmed",
+    "notes": "Page confirms developer token requirement, default restricted access, manual review path. Official read-only GAQL-based MCP server confirmed at Google's own developer-toolkit docs.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 32,
+    "name": "Meta Ads",
+    "verdict": "partially_confirmed",
+    "notes": "Evidence page mentions Business Verification for Advanced Access but doesn't clearly frame Standard-vs-Advanced tiers. Meta's own blog confirms the ads MCP server, now GA as of July 2026.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 33,
+    "name": "LinkedIn Ads",
+    "verdict": "confirmed",
+    "notes": "Page confirms OAuth2 and that Marketing/Advertising API access requires explicit LinkedIn approval. Exact 4-week-to-4-month timeframe not stated on this page but no-MCP claim stands unrefuted.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 34,
+    "name": "GoHighLevel",
+    "verdict": "partially_confirmed",
+    "notes": "Page confirms OAuth2/Private Integration auth but doesn't mention API Key method or plan-gating. services.leadconnectorhq.com/mcp returned 401 (auth-required), consistent with a real hosted MCP endpoint.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 35,
+    "name": "Mailchimp",
+    "verdict": "confirmed",
+    "notes": "Page confirms both API key and OAuth2 auth, self-service key generation with no approval process, matching the claim well.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 36,
+    "name": "Klaviyo",
+    "verdict": "partially_confirmed",
+    "notes": "Private API key and OAuth2 confirmed. Official mcp.klaviyo.com/mcp server confirmed, but it's restricted to Owner/Admin/Manager roles — contradicts 'available to all customers' framing.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 37,
+    "name": "systeme.io",
+    "verdict": "partially_confirmed",
+    "notes": "Page confirms self-serve public API key generation, but doesn't mention the 3-key limit, 90-day expiry, free-plan eligibility, or rate limit claimed.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 38,
+    "name": "Pinterest",
+    "verdict": "partially_confirmed",
+    "notes": "Page confirms OAuth2, Trial-vs-Standard tiers, and Trial pins/boards hidden as sandbox-only. Does not confirm 'reviewed each business day' — only says 'reviewed regularly.'",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 39,
+    "name": "Threads (Meta)",
+    "verdict": "contradicted",
+    "notes": "Evidence URL is just a documentation table-of-contents page with no content on OAuth2, Tech Provider Verification, or App Review — none of the specific claims are supported by this page.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 40,
+    "name": "SendGrid",
+    "verdict": "partially_confirmed",
+    "notes": "Page confirms API key auth used as Bearer token, but doesn't mention free-tier availability, instant self-generation, or absence of approval — those details aren't on this page.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 41,
+    "name": "Shopify",
+    "verdict": "partially_confirmed",
+    "notes": "Page describes OAuth grants and access/ID tokens, but never says 'API Key' or 'OAuth2' explicitly. Self-serve-free claim not addressed by this page at all.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 42,
+    "name": "WooCommerce",
+    "verdict": "partially_confirmed",
+    "notes": "Page only documents API Key (Consumer Key/Secret) generation, confirming self-serve-free. It never mentions OAuth2; WooCommerce's REST API actually uses OAuth 1.0a, not OAuth2.",
+    "corrected_auth_methods": [
+      "API Key",
+      "Basic Auth",
+      "OAuth 1.0a"
+    ],
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 43,
+    "name": "BigCommerce",
+    "verdict": "partially_confirmed",
+    "notes": "Page only covers Storefront/Private/Customer-Impersonation tokens — no OAuth2 or 'API Key' terminology appears, and nothing about free trial/sandbox signup.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 44,
+    "name": "Salesforce Commerce Cloud",
+    "verdict": "confirmed",
+    "notes": "Page confirms OAuth2 via ShopperToken and AmOAuth2 schemes for Admin/Shopper APIs.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 45,
+    "name": "Magento (Adobe Commerce)",
+    "verdict": "partially_confirmed",
+    "notes": "Page states third-party apps use OAuth 1.0a, not OAuth2, plus token and IMS auth. The claimed 'OAuth2' method is factually wrong.",
+    "corrected_auth_methods": [
+      "OAuth 1.0a",
+      "Token",
+      "Other"
+    ],
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 46,
+    "name": "Squarespace",
+    "verdict": "partially_confirmed",
+    "notes": "Page confirms API Key + OAuth2, but says API key/custom-app development needs Commerce Advanced specifically, not 'at least a Core plan.' Overall paid-plan-required verdict still holds.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 47,
+    "name": "Ecwid",
+    "verdict": "partially_confirmed",
+    "notes": "Page confirms OAuth 2.0 but doesn't mention 'Token' separately or address free/no-approval registration.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 48,
+    "name": "Gumroad",
+    "verdict": "partially_confirmed",
+    "notes": "URL redirects and rendered as an empty JS shell — could not verify OAuth2, self-serve, or MCP claims directly from page content.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 49,
+    "name": "Amazon Selling Partner",
+    "verdict": "partially_confirmed",
+    "notes": "Page confirms mandatory Developer Registration and review, strongly supporting approval-required. No mention of MCP anywhere on the official page; that claim rests only on third-party projects.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 50,
+    "name": "fanbasis",
+    "verdict": "contradicted",
+    "notes": "apidocs.fan is now a fully public docs site (no login, has API Playground) for rebranded 'Commas' — not gated/404 as claimed. commas.com homepage explicitly advertises 'MCP — beta: Run Commas from your AI assistant,' directly contradicting has_mcp=unclear and the blocked verdict.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": "self-serve-free",
+    "corrected_has_mcp": "true"
+  },
+  {
+    "id": 51,
+    "name": "DataForSEO",
+    "verdict": "confirmed",
+    "notes": "Page references a dedicated Authentication section and explicitly promotes the Free Unlimited Trial with self-serve registration.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 52,
+    "name": "SE Ranking",
+    "verdict": "partially_confirmed",
+    "notes": "Page confirms Token/API-key auth and an 'API & MCP' nav section verifying MCP exists, but doesn't confirm MCP is bundled with trial accounts specifically.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 53,
+    "name": "Ahrefs",
+    "verdict": "confirmed",
+    "notes": "Page confirms API Key auth, full API access gated behind Enterprise, and a dedicated MCP section connecting Ahrefs data to AI assistants.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 54,
+    "name": "MrScraper",
+    "verdict": "contradicted",
+    "notes": "Page explicitly documents an MCP Server section ('Let AI agents fetch and extract web data through MCP'), directly contradicting the has_mcp=false claim.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": "true"
+  },
+  {
+    "id": 55,
+    "name": "Apify",
+    "verdict": "confirmed",
+    "notes": "Page confirms Bearer token/API-key auth. has_mcp=true independently verified: mcp.apify.com is a real, active official MCP server.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 56,
+    "name": "Firecrawl",
+    "verdict": "confirmed",
+    "notes": "Page confirms keyless basic access plus free-account API keys for higher limits, and documents an official MCP server, matching the claim precisely.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 57,
+    "name": "Bright Data",
+    "verdict": "partially_confirmed",
+    "notes": "Page confirms API-key/token and proxy-credential auth but says nothing about free monthly credits or MCP on this specific URL (though both are plausible/well-known separately).",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 58,
+    "name": "Sherlock",
+    "verdict": "confirmed",
+    "notes": "GitHub page confirms MIT license, CLI installation, no hosted API/account system, and no MCP server references — matches the claim exactly.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 59,
+    "name": "Waterfall.io",
+    "verdict": "partially_confirmed",
+    "notes": "Page confirms x-api-key header auth. Says nothing about the 14-day trial or automatic key issuance, and no MCP mention appears, consistent with the has_mcp=false claim.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 60,
+    "name": "Clay",
+    "verdict": "partially_confirmed",
+    "notes": "Overview page confirms Tables are Enterprise-only but doesn't specify API Key/Token auth details or mention the MCP endpoint directly.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 61,
+    "name": "GitHub",
+    "verdict": "partially_confirmed",
+    "notes": "Page confirms PATs, GitHub App tokens, OAuth App tokens, and Basic Auth. 'API Key' isn't a distinct GitHub method — duplicates Token/PAT.",
+    "corrected_auth_methods": [
+      "OAuth2",
+      "Token",
+      "Basic Auth"
+    ],
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 62,
+    "name": "Vercel",
+    "verdict": "partially_confirmed",
+    "notes": "Cited URL is a narrow single-endpoint reference showing only bearer-token auth; doesn't mention OAuth2, though Vercel does offer OAuth2 for integrations elsewhere.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 63,
+    "name": "Netlify",
+    "verdict": "confirmed",
+    "notes": "Page explicitly documents both Personal Access Tokens and OAuth2 apps, matching claim.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 64,
+    "name": "Cloudflare",
+    "verdict": "confirmed",
+    "notes": "Page confirms API Tokens (preferred) and legacy API Keys as the two auth methods, matching claim.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 65,
+    "name": "Supabase",
+    "verdict": "confirmed",
+    "notes": "Page explicitly confirms Personal Access Tokens and OAuth2 as Management API auth methods, matching claim.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 66,
+    "name": "Neo4j",
+    "verdict": "page_unreachable",
+    "notes": "neo4j.com returned HTTP 403 to automated fetches for this and an alternate Aura auth URL, so the cited evidence could not be verified this session.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 67,
+    "name": "Snowflake",
+    "verdict": "confirmed",
+    "notes": "Page confirms OAuth, key-pair JWT, and workload-identity/PAT options, matching OAuth2/Token/Other.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 68,
+    "name": "MongoDB Atlas",
+    "verdict": "partially_confirmed",
+    "notes": "Page emphasizes Service Accounts and API Keys rather than the term OAuth2, though Service Accounts do use OAuth2 client-credentials per broader Atlas docs.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 69,
+    "name": "Datadog",
+    "verdict": "confirmed",
+    "notes": "Page confirms DD-API-KEY/DD-APPLICATION-KEY header auth, matching API Key.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 70,
+    "name": "Sentry",
+    "verdict": "confirmed",
+    "notes": "Sentry's own auth docs confirm Bearer tokens, OAuth2, and legacy Basic-auth API keys. Pricing page confirms API access gated to Team plan while free Developer plan includes MCP access.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 71,
+    "name": "Notion",
+    "verdict": "confirmed",
+    "notes": "Page confirms internal-integration bearer tokens and OAuth2 for public integrations. Instant, no-review token issuance for internal integrations is standard, undisputed behavior.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 72,
+    "name": "Airtable",
+    "verdict": "confirmed",
+    "notes": "Support page explicitly states PAT creation is available on all plan types. A separate Airtable article independently confirms an official MCP server.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 73,
+    "name": "Linear",
+    "verdict": "confirmed",
+    "notes": "Evidence URL redirects to linear.app/developers, which confirms OAuth2 + personal API keys. linear.app/docs/mcp confirms an official, centrally-hosted MCP server.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 74,
+    "name": "Jira",
+    "verdict": "confirmed",
+    "notes": "Atlassian docs confirm Basic auth with API tokens plus OAuth 2.0 (3LO). Atlassian confirms an official Rovo MCP server for all Atlassian Cloud customers.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 75,
+    "name": "Asana",
+    "verdict": "confirmed",
+    "notes": "Page confirms Personal Access Tokens, Service Accounts, OAuth, and OIDC. Asana's docs index explicitly references an official Asana MCP server.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 76,
+    "name": "Monday.com",
+    "verdict": "partially_confirmed",
+    "notes": "Cited auth page only documents personal API tokens, not OAuth2 (monday's MCP docs separately reference OAuth apps). Official hosted MCP server independently confirmed.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 77,
+    "name": "ClickUp",
+    "verdict": "confirmed",
+    "notes": "Page confirms Personal API Token and OAuth 2.0 exactly as claimed. developer.clickup.com confirms an official ClickUp MCP Server.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 78,
+    "name": "Coda",
+    "verdict": "confirmed",
+    "notes": "Page confirms bearer-token API auth; OAuth2 interfaces exist in the broader Pack SDK. has_mcp is already appropriately hedged as 'unclear', consistent with our check.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 79,
+    "name": "Smartsheet",
+    "verdict": "partially_confirmed",
+    "notes": "Cited auth page confirms API tokens + 3-legged OAuth2 but says nothing about plan gating; smartsheet.com/pricing separately confirms API calls excluded from Pro. Official MCP confirmed via a different URL than cited.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 80,
+    "name": "Harvest",
+    "verdict": "contradicted",
+    "notes": "Auth methods (PAT, OAuth2) confirmed, but no evidence of an official 'Harvest MCP' found on help.getharvest.com, the homepage, or the blog — likely a fabricated/unverifiable claim.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": "unclear"
+  },
+  {
+    "id": 81,
+    "name": "Stripe",
+    "verdict": "partially_confirmed",
+    "notes": "Page confirms API Key (HTTP Basic Auth, test/live/restricted keys) in detail. Does not mention OAuth2 (that's Stripe Connect, a different doc) or the self-serve/verification narrative.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 82,
+    "name": "Plaid",
+    "verdict": "confirmed",
+    "notes": "Page confirms client_id/secret API key auth and states Sandbox works immediately while Production access must be requested via the Dashboard, matching the approval-required claim.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 83,
+    "name": "Binance",
+    "verdict": "confirmed",
+    "notes": "Doc confirms HMAC/RSA/Ed25519 API key auth and states an API key cannot trade until trading is explicitly enabled in API Management, matching the claim.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 84,
+    "name": "Paygent Connect",
+    "verdict": "confirmed",
+    "notes": "NMI docs make no mention of 'Paygent Connect.' Search for the name surfaces only unrelated companies, none matching a payment-gateway product of this name. Low-confidence flag justified.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 85,
+    "name": "iPayX",
+    "verdict": "confirmed",
+    "notes": "ipayx.ai/docs is a genuine 404 page. Search for 'iPayX payment api' returns no relevant results. No docs/API surface exists publicly.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 86,
+    "name": "QuickBooks",
+    "verdict": "page_unreachable",
+    "notes": "help.developer.intuit.com is a JS-only shell; every fetch attempt returned zero substantive content, so the claim could not be verified from this URL.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 87,
+    "name": "Xero",
+    "verdict": "partially_confirmed",
+    "notes": "Page confirms OAuth2 and App Store certification requirements, but doesn't mention instant app creation, free demo company, or the specific self-serve workflow described.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 88,
+    "name": "Brex",
+    "verdict": "partially_confirmed",
+    "notes": "Evidence URL only covers the OAuth2 partner flow (partners contact developer support for client ID/secret). The Personal API token/Account-Admin-role claim is true but documented on a different Brex page.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 89,
+    "name": "Ramp",
+    "verdict": "page_unreachable",
+    "notes": "docs.ramp.com/developer-api/v1/authorization/oauth is a JS-rendered shell; every fetch attempt returned only a redirect notice or unrelated content, no actual OAuth/role documentation.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 90,
+    "name": "PitchBook",
+    "verdict": "page_unreachable",
+    "notes": "pitchbook.com/help/PitchBook-api and related URLs consistently returned HTTP 403 across multiple fetch attempts; could not verify the paid/account-manager-gated or MCP Premium Connector claims directly, though the 403 itself supports the gating.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 91,
+    "name": "NotebookLM",
+    "verdict": "confirmed",
+    "notes": "Page confirms OAuth2 bearer-token auth, Pre-GA offering terms, and a required 'Cloud NotebookLM User' IAM role, matching the enterprise-gated, no-consumer-API claim.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 92,
+    "name": "Otter AI",
+    "verdict": "contradicted",
+    "notes": "Actual article says the API is Enterprise-only (not Business+Enterprise), contact your account manager, and uses Bearer/API-key tokens only — no OAuth2 mentioned. The article contains zero references to MCP, contradicting has_mcp:true.",
+    "corrected_auth_methods": [
+      "API Key"
+    ],
+    "corrected_self_serve": "paid-plan-required",
+    "corrected_has_mcp": "false"
+  },
+  {
+    "id": 93,
+    "name": "Fathom",
+    "verdict": "partially_confirmed",
+    "notes": "Page confirms free instant API key generation ('make your first call in minutes') but never mentions MCP anywhere, undermining the high-confidence has_mcp claim sourced to this exact page.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": "unclear"
+  },
+  {
+    "id": 94,
+    "name": "Consensus",
+    "verdict": "confirmed",
+    "notes": "Page fully confirms the MCP server, OAuth sign-in for Claude/ChatGPT/Cursor, a free no-account tier (3 papers/search, unlimited searches), and bearer-token enterprise access.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 95,
+    "name": "Reducto",
+    "verdict": "contradicted",
+    "notes": "Page explicitly states Reducto integrates via an MCP server directly into Claude Code, Codex, and Cursor — has_mcp should be true, not unclear.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": "true"
+  },
+  {
+    "id": 96,
+    "name": "Devin",
+    "verdict": "confirmed",
+    "notes": "Page confirms MCP server at mcp.devin.ai, requires a Devin API key, and recommends the service-user API key over legacy keys, matching the claim closely.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 97,
+    "name": "higgsfield",
+    "verdict": "partially_confirmed",
+    "notes": "Page confirms self-serve creation of server-side credentials but doesn't mention credit-based/metered pricing, and has no MCP mention (consistent with 'unclear').",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 98,
+    "name": "Mermaid CLI",
+    "verdict": "confirmed",
+    "notes": "GitHub README confirms it's an MIT-licensed open-source CLI installable via npm/npx/Docker/local install with no account or API key needed.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 99,
+    "name": "YouTube Transcript",
+    "verdict": "partially_confirmed",
+    "notes": "Page confirms MCP integration (ChatGPT/Claude setup guides), matching has_mcp:true. Homepage doesn't show self-serve signup/key generation directly — only nav links to docs/API reference.",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  },
+  {
+    "id": 100,
+    "name": "Grain",
+    "verdict": "confirmed",
+    "notes": "Page confirms PATs and WATs from account/workspace settings and a standard OAuth2 Authorization Code + PKCE flow, with no approval gate. No MCP mention, consistent with the claimed 'unclear.'",
+    "corrected_auth_methods": null,
+    "corrected_self_serve": null,
+    "corrected_has_mcp": null
+  }
+]

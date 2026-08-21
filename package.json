@@ -1,0 +1,23 @@
+{
+  "name": "composio-toolkit-research-agent",
+  "version": "1.0.0",
+  "description": "Agent pipeline that researches candidate apps for Composio agent-toolkit buildability: auth model, self-serve vs gated access, API surface, MCP availability, and a verdict — with a built-in two-pass verification loop.",
+  "type": "module",
+  "main": "scripts/run.js",
+  "scripts": {
+    "research": "node scripts/run.js research",
+    "verify": "node scripts/run.js verify",
+    "sample-audit": "node scripts/run.js sample-audit",
+    "all": "node scripts/run.js all",
+    "build-site": "node scripts/build-site.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.32.0",
+    "@composio/core": "^0.1.0",
+    "dotenv": "^16.4.5"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}

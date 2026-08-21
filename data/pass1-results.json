@@ -1,0 +1,1890 @@
+[
+  {
+    "id": 1,
+    "name": "Salesforce",
+    "category": "CRM and Sales",
+    "one_liner": "Enterprise CRM platform for managing sales, service, marketing, and custom business applications on the Salesforce Platform.",
+    "auth_methods": [
+      "OAuth2",
+      "Basic Auth",
+      "Token"
+    ],
+    "self_serve": "self-serve-free",
+    "self_serve_detail": "Anyone can sign up for a free Developer Edition org and immediately create a Connected App to get OAuth2 credentials and full REST/SOAP API access.",
+    "api_surface": "REST API, SOAP API, Bulk API 2.0, Streaming/Pub-Sub API, Metadata API, and a pilot GraphQL API; hundreds of standard and custom sObjects with extremely deep, versioned documentation.",
+    "has_mcp": "true",
+    "mcp_detail": "Official MCP support documented by Salesforce.",
+    "buildability_verdict": "ready-today",
+    "main_blocker": "none",
+    "evidence_url": "https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/intro_oauth_and_connected_apps.htm",
+    "confidence": "high"
+  },
+  {
+    "id": 2,
+    "name": "HubSpot",
+    "category": "CRM and Sales",
+    "one_liner": "CRM and marketing/sales/service platform with a unified customer data model and app ecosystem.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key"
+    ],
+    "self_serve": "self-serve-free",
+    "self_serve_detail": "Any developer can create a free account, build a Private App, and get a scoped access token instantly with no paid plan required for core CRM API access.",
+    "api_surface": "REST API covering 100+ endpoint groups (CRM objects, custom objects, engagements, marketing, CMS, automation), with OpenAPI specs and very well-maintained docs.",
+    "has_mcp": "true",
+    "mcp_detail": "Official MCP support documented by HubSpot.",
+    "buildability_verdict": "ready-today",
+    "main_blocker": "none",
+    "evidence_url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/overview",
+    "confidence": "high"
+  },
+  {
+    "id": 3,
+    "name": "Pipedrive",
+    "category": "CRM and Sales",
+    "one_liner": "Sales-pipeline-focused CRM for managing deals, contacts, and sales activities.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key"
+    ],
+    "self_serve": "self-serve-trial",
+    "self_serve_detail": "No permanent free tier; a 14-day free trial (no credit card) gives full API access, and API access continues on every paid plan starting at Lite, plus a permanent free developer sandbox exists.",
+    "api_surface": "REST API (v1 and newer v2) covering deals, persons, organizations, activities, products, pipelines; well documented via a dedicated developer portal.",
+    "has_mcp": "true",
+    "mcp_detail": "Official MCP support documented by Pipedrive.",
+    "buildability_verdict": "ready-today",
+    "main_blocker": "none",
+    "evidence_url": "https://pipedrive.readme.io/docs/core-api-concepts-authentication",
+    "confidence": "high"
+  },
+  {
+    "id": 4,
+    "name": "Attio",
+    "category": "CRM and Sales",
+    "one_liner": "Modern, highly customizable CRM built around a flexible data model for people, companies, and deals.",
+    "auth_methods": [
+      "API Key",
+      "OAuth2"
+    ],
+    "self_serve": "self-serve-free",
+    "self_serve_detail": "Attio's free plan (up to 3 seats, no time limit) includes API access; a developer generates a workspace-scoped access token themselves with no sales contact needed.",
+    "api_surface": "REST API covering records/objects/lists/workspace members/notes/tasks with a flexible-schema object model; moderate breadth (~30-40 endpoint groups), clean and well documented.",
+    "has_mcp": "true",
+    "mcp_detail": "Official MCP support documented by Attio.",
+    "buildability_verdict": "ready-today",
+    "main_blocker": "none",
+    "evidence_url": "https://attio.com/help/apps/other-apps/generating-an-api-key",
+    "confidence": "high"
+  },
+  {
+    "id": 5,
+    "name": "Twenty",
+    "category": "CRM and Sales",
+    "one_liner": "Open-source CRM offering a self-hostable alternative to Salesforce/HubSpot with a modern data model.",
+    "auth_methods": [
+      "API Key",
+      "OAuth2"
+    ],
+    "self_serve": "self-serve-free",
+    "self_serve_detail": "Open-source and free to self-host; the hosted twenty.com offering lets a user generate an API key immediately with no paywall for basic API access.",
+    "api_surface": "Core REST (/rest/) and GraphQL (/graphql/) APIs for CRUD on records, plus a separate Metadata API for schema/object management; workspace-specific interactive docs auto-generated per instance.",
+    "has_mcp": "unclear",
+    "mcp_detail": "Only community-built servers found, no official one confirmed.",
+    "buildability_verdict": "ready-today",
+    "main_blocker": "none",
+    "evidence_url": "https://docs.twenty.com/developers/extend/api",
+    "confidence": "medium"
+  },
+  {
+    "id": 6,
+    "name": "Podio",
+    "category": "CRM and Sales",
+    "one_liner": "Flexible, app-builder-style work management/CRM platform (owned by Progress/ShareFile) for custom workflows.",
+    "auth_methods": [
+      "OAuth2"
+    ],
+    "self_serve": "self-serve-free",
+    "self_serve_detail": "Free plan includes API access (rate-limited to roughly 1,000 calls/hour); a developer registers an app to get a Client ID/Secret and use OAuth2, no paid plan or approval needed.",
+    "api_surface": "Proprietary REST-like API built around Podio's hierarchical apps/items/organizations data model; extensive endpoint reference but little modernization in recent years.",
+    "has_mcp": "true",
+    "mcp_detail": "MCP references found in third-party listings.",
+    "buildability_verdict": "ready-today",
+    "main_blocker": "none",
+    "evidence_url": "https://developers.podio.com/authentication",
+    "confidence": "medium"
+  },
+  {
+    "id": 7,
+    "name": "Zoho CRM",
+    "category": "CRM and Sales",
+    "one_liner": "Full-featured CRM within the broader Zoho business-apps suite, covering sales, marketing, and support pipelines.",
+    "auth_methods": [
+      "OAuth2"
+    ],
+    "self_serve": "self-serve-free",
+    "self_serve_detail": "The permanent Free Edition has a real (if small) daily API credit allowance of 5,000, so a developer can register an app and get OAuth2 credentials without paying, though usage is heavily capped versus paid tiers.",
+    "api_surface": "REST API v8 with broad coverage (modules/records, notes, attachments, COQL query language, Bulk Read/Write API); large and mature, well documented.",
+    "has_mcp": "true",
+    "mcp_detail": "MCP support documented by Zoho.",
+    "buildability_verdict": "buildable-with-caveats",
+    "main_blocker": "Free-tier API credit cap (5,000/day) makes it viable only for light usage",
+    "evidence_url": "https://www.zoho.com/crm/developer/docs/api/v8/api-limits.html",
+    "confidence": "medium"
+  },
+  {
+    "id": 8,
+    "name": "Close",
+    "category": "CRM and Sales",
+    "one_liner": "Sales CRM built for inside-sales teams with built-in calling, email, and SMS.",
+    "auth_methods": [
+      "API Key",
+      "OAuth2"
+    ],
+    "self_serve": "self-serve-trial",
+    "self_serve_detail": "No permanent free plan; a 14-day free trial (no credit card) gives full API access, after which a paid plan (from $9/user/month) is required to keep the API key active.",
+    "api_surface": "REST API covering leads, contacts, opportunities, calls, activities, custom fields; widely regarded as clean and well-documented, HTTP Basic Auth using the API key.",
+    "has_mcp": "true",
+    "mcp_detail": "Official MCP support documented by Close.",
+    "buildability_verdict": "ready-today",
+    "main_blocker": "none",
+    "evidence_url": "https://developer.close.com/api/overview/api-key-authentication",
+    "confidence": "high"
+  },
+  {
+    "id": 9,
+    "name": "Copper",
+    "category": "CRM and Sales",
+    "one_liner": "CRM built natively for Google Workspace, targeting relationship-driven small/mid-size sales teams.",
+    "auth_methods": [
+      "API Key",
+      "OAuth2"
+    ],
+    "self_serve": "self-serve-trial",
+    "self_serve_detail": "No permanent free plan; a 14-day free trial of the Business plan (no credit card) allows API key generation, but a paid subscription is required afterward to keep API access.",
+    "api_surface": "REST API ('Dev API') covering leads, people, companies, opportunities, activities with token-based auth requiring custom headers; reasonably documented but a smaller developer ecosystem than larger CRMs.",
+    "has_mcp": "unclear",
+    "mcp_detail": "No official MCP found; only unverified third-party/community servers exist.",
+    "buildability_verdict": "buildable-with-caveats",
+    "main_blocker": "No official MCP found; only unverified third-party/community servers exist",
+    "evidence_url": "https://developer.copper.com/introduction/authentication.html",
+    "confidence": "medium"
+  },
+  {
+    "id": 10,
+    "name": "DealCloud",
+    "category": "CRM and Sales",
+    "one_liner": "Enterprise deal-management CRM (part of Intapp) built for private equity, investment banking, and alternative asset managers.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key"
+    ],
+    "self_serve": "partner-gated",
+    "self_serve_detail": "No public self-serve signup or pricing page; API access requires already being a paying DealCloud client whose admin enables the 'API' capability, and obtaining credentials typically requires contacting a Customer Success Manager.",
+    "api_surface": "REST API with Data, Schema/Metadata, and User Management endpoint groups plus an OAuth2 client-credentials flow and a Python SDK; docs are reasonably clear but describe access entirely gated behind existing enterprise contracts.",
+    "has_mcp": "false",
+    "mcp_detail": "No MCP server found.",
+    "buildability_verdict": "blocked",
+    "main_blocker": "Enterprise sales-only access; no self-serve signup or trial exists",
+    "evidence_url": "https://api.docs.dealcloud.com/docs/apikeys",
+    "confidence": "medium"
+  },
+  {
+    "id": 11,
+    "name": "Zendesk",
+    "category": "Support and Helpdesk",
+    "one_liner": "Cloud-based customer service and support ticketing platform.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key",
+      "Basic Auth"
+    ],
+    "self_serve": "self-serve-trial",
+    "self_serve_detail": "Offers a free trial; REST API access (via API token over Basic Auth, or OAuth2) is included on every paid plan at no extra fee — only rate limits differ by tier.",
+    "api_surface": "Very broad, mature REST API covering tickets, users, organizations, Help Center, Talk, and Chat; extensively documented. No public GraphQL. Legacy API tokens deprecating in favor of OAuth by April 2027.",
+    "has_mcp": "true",
+    "mcp_detail": "Community/third-party servers exist; Zendesk announced an official 'MCP Client' at Relate (May 2026) but not yet publicly released as of Aug 2026.",
+    "buildability_verdict": "ready-today",
+    "main_blocker": "none",
+    "evidence_url": "https://developer.zendesk.com/api-reference/introduction/security-and-auth/",
+    "confidence": "high"
+  },
+  {
+    "id": 12,
+    "name": "Intercom",
+    "category": "Support and Helpdesk",
+    "one_liner": "Customer messaging platform combining live chat, a shared inbox, and the Fin AI agent.",
+    "auth_methods": [
+      "OAuth2",
+      "Token"
+    ],
+    "self_serve": "self-serve-trial",
+    "self_serve_detail": "Full API access requires a paid plan (Essential/Advanced/Expert) or the 14-day cardless free trial; a separate free Developer Hub account lets you build/test public apps without a paid workspace.",
+    "api_surface": "Broad, versioned REST API (conversations, contacts, companies, articles, tickets, Fin) with extensive official docs; no GraphQL.",
+    "has_mcp": "true",
+    "mcp_detail": "Official hosted MCP server at mcp.intercom.com/mcp, 13 tools, OAuth or API-key auth; US-hosted workspaces only.",
+    "buildability_verdict": "ready-today",
+    "main_blocker": "none",
+    "evidence_url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication",
+    "confidence": "high"
+  },
+  {
+    "id": 13,
+    "name": "Freshdesk",
+    "category": "Support and Helpdesk",
+    "one_liner": "Cloud helpdesk and ticketing software from Freshworks.",
+    "auth_methods": [
+      "API Key",
+      "Basic Auth",
+      "OAuth2"
+    ],
+    "self_serve": "self-serve-trial",
+    "self_serve_detail": "The free Sprout plan explicitly excludes API/integration capability; API access starts at the paid Blossom plan, reachable via a self-serve free trial where an API key is generated instantly.",
+    "api_surface": "Mature REST API v2 (tickets, contacts, companies, agents) well documented; no GraphQL. OAuth2 mainly for Marketplace apps.",
+    "has_mcp": "true",
+    "mcp_detail": "Widely-used community server (effytech/freshdesk_mcp); official Freshworks MCP is in Beta/EAP limited to select Enterprise customers.",
+    "buildability_verdict": "buildable-with-caveats",
+    "main_blocker": "API access excluded from the free Sprout tier; needs a paid plan",
+    "evidence_url": "https://support.freshdesk.com/en/support/solutions/articles/50000003346-api-key-based-authentication",
+    "confidence": "high"
+  },
+  {
+    "id": 14,
+    "name": "Front",
+    "category": "Support and Helpdesk",
+    "one_liner": "Shared inbox and customer communication hub for support and sales teams.",
+    "auth_methods": [
+      "API Key",
+      "OAuth2"
+    ],
+    "self_serve": "self-serve-trial",
+    "self_serve_detail": "Any admin can generate a personal API token instantly on any plan including the free trial; API access itself is not plan-gated, though publishing an OAuth app for other companies requires Front's partner app-store review.",
+    "api_surface": "REST 'Core API' covering conversations, contacts, tags, channels; rate limits scale by plan (50-200 req/min).",
+    "has_mcp": "true",
+    "mcp_detail": "Official open-beta MCP server at mcp.frontapp.com/mcp, OAuth-authenticated.",
+    "buildability_verdict": "ready-today",
+    "main_blocker": "none",
+    "evidence_url": "https://dev.frontapp.com/docs/authentication",
+    "confidence": "high"
+  },
+  {
+    "id": 15,
+    "name": "Pylon",
+    "category": "Support and Helpdesk",
+    "one_liner": "B2B customer support platform built around shared Slack/Teams channels and issue tracking.",
+    "auth_methods": [
+      "Token",
+      "OAuth2"
+    ],
+    "self_serve": "self-serve-trial",
+    "self_serve_detail": "A Bearer API token can be generated directly during the 14-day free trial; paid plans start at $59/seat/month with a 3-seat minimum, but no approval process gates the token itself.",
+    "api_surface": "Smaller, newer REST API (issues, accounts, contacts, teams, tasks & projects, knowledge base) — narrower breadth than legacy helpdesk APIs but clearly documented.",
+    "has_mcp": "true",
+    "mcp_detail": "Official MCP server at mcp.usepylon.com, OAuth 2.0 session-scoped auth.",
+    "buildability_verdict": "ready-today",
+    "main_blocker": "none",
+    "evidence_url": "https://docs.usepylon.com/pylon-docs/developer/api/authentication",
+    "confidence": "medium"
+  },
+  {
+    "id": 16,
+    "name": "LiveAgent",
+    "category": "Support and Helpdesk",
+    "one_liner": "All-in-one help desk combining ticketing, live chat, and call center.",
+    "auth_methods": [
+      "API Key",
+      "OAuth2"
+    ],
+    "self_serve": "self-serve-trial",
+    "self_serve_detail": "API access and API-key generation are included on every plan and available immediately during the free 14/30-day trial with no credit card required.",
+    "api_surface": "REST API v3 with an interactive per-account Swagger-style reference covering tickets, agents, contacts, departments.",
+    "has_mcp": "true",
+    "mcp_detail": "Official built-in MCP server documented by LiveAgent (QualityUnit), Bearer token or OAuth 2.1.",
+    "buildability_verdict": "ready-today",
+    "main_blocker": "none",
+    "evidence_url": "https://support.liveagent.com/741982-API-key",
+    "confidence": "medium"
+  },
+  {
+    "id": 17,
+    "name": "Plain",
+    "category": "Support and Helpdesk",
+    "one_liner": "Developer-focused B2B customer support tool built around a single GraphQL API.",
+    "auth_methods": [
+      "API Key"
+    ],
+    "self_serve": "self-serve-trial",
+    "self_serve_detail": "No perpetually free plan (starts at $35/seat/month), but a 7-day no-credit-card trial lets you create a Machine User and API key immediately.",
+    "api_surface": "Single GraphQL API (threads, customers, tenants, labels, help center) with an official TypeScript SDK; no REST equivalent.",
+    "has_mcp": "true",
+    "mcp_detail": "Official MCP server at mcp.plain.com/mcp, ~30 tools.",
+    "buildability_verdict": "ready-today",
+    "main_blocker": "none",
+    "evidence_url": "https://www.plain.com/docs/graphql/authentication",
+    "confidence": "high"
+  },
+  {
+    "id": 18,
+    "name": "Help Scout",
+    "category": "Support and Helpdesk",
+    "one_liner": "Email-based shared inbox and help desk, paired with a separate knowledge-base (Docs) product.",
+    "auth_methods": [
+      "OAuth2",
+      "Basic Auth",
+      "API Key"
+    ],
+    "self_serve": "self-serve-trial",
+    "self_serve_detail": "The free plan (5 users, 1 inbox) does not include API access; the Mailbox/Inbox API v2 and Docs API require the Plus plan ($40/user/mo) or higher, reachable via a 15-day no-credit-card free trial.",
+    "api_surface": "Two separate REST APIs — Mailbox/Inbox API v2 (OAuth2) and a legacy Docs API v1 (Basic Auth + key).",
+    "has_mcp": "true",
+    "mcp_detail": "Official GA hosted MCP server (mcp-beta.helpscout.net), Personal Access Token or OAuth2.",
+    "buildability_verdict": "buildable-with-caveats",
+    "main_blocker": "API access requires Plus plan or higher, not the free/Standard tier",
+    "evidence_url": "https://developer.helpscout.com/mailbox-api/overview/authentication/",
+    "confidence": "high"
+  },
+  {
+    "id": 19,
+    "name": "Gorgias",
+    "category": "Support and Helpdesk",
+    "one_liner": "E-commerce-focused helpdesk unifying support channels with built-in AI automation.",
+    "auth_methods": [
+      "OAuth2",
+      "Basic Auth",
+      "API Key"
+    ],
+    "self_serve": "self-serve-trial",
+    "self_serve_detail": "REST API credentials are available immediately from Settings on any plan, including the 7-day no-card free trial; OAuth2 required only for apps distributed publicly.",
+    "api_surface": "REST API covering tickets, customers, tags, teams, satisfaction surveys; well documented, rate limits vary by plan.",
+    "has_mcp": "true",
+    "mcp_detail": "Official open-beta MCP server since May 2026, free on every Helpdesk plan.",
+    "buildability_verdict": "ready-today",
+    "main_blocker": "none",
+    "evidence_url": "https://developers.gorgias.com/reference/authentication",
+    "confidence": "high"
+  },
+  {
+    "id": 20,
+    "name": "Gladly",
+    "category": "Support and Helpdesk",
+    "one_liner": "Enterprise customer-service platform centered on a single lifelong customer conversation timeline rather than tickets.",
+    "auth_methods": [
+      "Token",
+      "Basic Auth"
+    ],
+    "self_serve": "partner-gated",
+    "self_serve_detail": "No public pricing, free plan, or self-serve signup; a sandbox/dev environment requires contacting a Gladly CSM, and production API tokens can only be issued inside an existing paid instance (annual contracts reportedly ~$20k+/yr).",
+    "api_surface": "REST API (agents, conversation timeline, contacts, answers, business hours, SMS/email actions), but full docs and sandbox access effectively require an existing customer relationship.",
+    "has_mcp": "unclear",
+    "mcp_detail": "Only third-party-built servers found; no evidence of an official Gladly-maintained MCP server.",
+    "buildability_verdict": "blocked",
+    "main_blocker": "No public self-serve signup; API/sandbox access requires an existing paid contract and CSM contact",
+    "evidence_url": "https://connect.gladly.com/docs/implementation/article/environment-access/",
+    "confidence": "medium"
+  },
+  {
+    "id": 21,
+    "name": "Slack",
+    "category": "Communications and Messaging",
+    "one_liner": "Team messaging and collaboration platform organized around channels, DMs, and an extensible app/bot ecosystem.",
+    "auth_methods": [
+      "OAuth2",
+      "Token"
+    ],
+    "self_serve": "self-serve-free",
+    "self_serve_detail": "Any developer can create an app at api.slack.com and install it to their own workspace instantly for free; only public distribution via the App Directory requires Slack review.",
+    "api_surface": "Broad REST-style Web API (chat, conversations, users, files, canvases) plus a real-time Events API and Socket Mode; very mature, extensively documented with SDKs in multiple languages.",
+    "has_mcp": "true",
+    "mcp_detail": "Official first-party MCP server hosted at mcp.slack.com.",
+    "buildability_verdict": "ready-today",
+    "main_blocker": "none",
+    "evidence_url": "https://api.slack.com/authentication",
+    "confidence": "high"
+  },
+  {
+    "id": 22,
+    "name": "Twilio",
+    "category": "Communications and Messaging",
+    "one_liner": "Cloud communications platform providing programmable SMS, voice, video, and messaging channel APIs.",
+    "auth_methods": [
+      "Basic Auth",
+      "API Key",
+      "Token"
+    ],
+    "self_serve": "self-serve-trial",
+    "self_serve_detail": "Signup is instant and free with trial credit and API keys generated immediately in the Console, though sending to real numbers at scale requires a paid/verified account.",
+    "api_surface": "Extensive REST API spanning 30+ products (Messaging, Voice, Video, Verify) with 1,800+ documented endpoints; very mature documentation with SDKs.",
+    "has_mcp": "true",
+    "mcp_detail": "Official first-party MCP server hosted at mcp.twilio.com.",
+    "buildability_verdict": "ready-today",
+    "main_blocker": "none",
+    "evidence_url": "https://www.twilio.com/docs/iam/api-keys",
+    "confidence": "high"
+  },
+  {
+    "id": 23,
+    "name": "Zoho Cliq",
+    "category": "Communications and Messaging",
+    "one_liner": "Business messaging app from Zoho for team chat, channels, and bots/integrations.",
+    "auth_methods": [
+      "OAuth2",
+      "Token"
+    ],
+    "self_serve": "self-serve-free",
+    "self_serve_detail": "Developers register a free client at the Zoho developer console and obtain OAuth credentials without any approval or paid plan gate.",
+    "api_surface": "REST API (v2/v3) covering messages, channels, bots, webhooks; decent documentation, less extensive than Slack.",
+    "has_mcp": "true",
+    "mcp_detail": "Zoho publishes MCP documentation for Cliq bots/integration.",
+    "buildability_verdict": "ready-today",
+    "main_blocker": "none",
+    "evidence_url": "https://www.zoho.com/cliq/help/restapi/v3/oauth/",
+    "confidence": "medium"
+  },
+  {
+    "id": 24,
+    "name": "Lark (Larksuite)",
+    "category": "Communications and Messaging",
+    "one_liner": "All-in-one collaboration suite (chat, docs, calendar, video) from ByteDance targeted at global teams.",
+    "auth_methods": [
+      "OAuth2",
+      "Token",
+      "Other"
+    ],
+    "self_serve": "self-serve-free",
+    "self_serve_detail": "Developers create an app for free in the Lark Open Platform console and immediately get app_id/app_secret to call tenant/app/user access token APIs.",
+    "api_surface": "Broad Server API surface (messaging, contacts, calendar, drive, approval) with app/tenant/user access token models; thorough but sometimes dense documentation.",
+    "has_mcp": "true",
+    "mcp_detail": "Official larksuite/lark-openapi-mcp server on GitHub.",
+    "buildability_verdict": "ready-today",
+    "main_blocker": "none",
+    "evidence_url": "https://open.larksuite.com/document/ukTMukTMukTM/uMTNz4yM1MjLzUzM",
+    "confidence": "medium"
+  },
+  {
+    "id": 25,
+    "name": "Pumble",
+    "category": "Communications and Messaging",
+    "one_liner": "Free team chat app (from CAKE.com) with channels, DMs, and a lightweight app/bot platform.",
+    "auth_methods": [
+      "API Key",
+      "Other"
+    ],
+    "self_serve": "self-serve-free",
+    "self_serve_detail": "The API addon is installed from within any workspace and API keys are generated instantly in-app on any plan, including free.",
+    "api_surface": "Smaller REST API (Swagger-documented) covering messaging, reactions, channel management, plus a Node.js SDK/CLI for slash-command apps; functional but narrow documentation.",
+    "has_mcp": "true",
+    "mcp_detail": "Community MCP server exists; no first-party vendor MCP confirmed.",
+    "buildability_verdict": "buildable-with-caveats",
+    "main_blocker": "Smaller/less mature API surface than major competitors",
+    "evidence_url": "https://pumble.com/help/integrations/automation-workflow-integrations/api-keys-integration/",
+    "confidence": "medium"
+  },
+  {
+    "id": 26,
+    "name": "Discord",
+    "category": "Communications and Messaging",
+    "one_liner": "Voice, video, and text chat platform built around communities/servers, widely used by gaming and developer communities.",
+    "auth_methods": [
+      "OAuth2",
+      "Token"
+    ],
+    "self_serve": "self-serve-free",
+    "self_serve_detail": "Anyone can register an application and generate a bot token in the Developer Portal instantly and for free, with no review needed to use it on servers they control.",
+    "api_surface": "Extensive REST API plus a real-time Gateway (WebSocket) API covering messages, guilds, channels, interactions/slash commands, voice; comprehensive, actively maintained documentation.",
+    "has_mcp": "true",
+    "mcp_detail": "Widely-used community MCP servers exist; no confirmed first-party Discord MCP server as of research.",
+    "buildability_verdict": "ready-today",
+    "main_blocker": "none",
+    "evidence_url": "https://docs.discord.com/developers/topics/oauth2",
+    "confidence": "high"
+  },
+  {
+    "id": 27,
+    "name": "Telegram",
+    "category": "Communications and Messaging",
+    "one_liner": "Cloud-based instant messaging app known for its simple, well-documented Bot API.",
+    "auth_methods": [
+      "Token"
+    ],
+    "self_serve": "self-serve-free",
+    "self_serve_detail": "Creating a bot via @BotFather yields an authentication token instantly, for free, with no approval process required.",
+    "api_surface": "Single well-documented HTTPS-based Bot API covering messaging, media, inline queries, webhooks; also a lower-level MTProto client API for user accounts.",
+    "has_mcp": "true",
+    "mcp_detail": "Widely-used community MCP servers exist; no first-party Telegram MCP confirmed.",
+    "buildability_verdict": "ready-today",
+    "main_blocker": "none",
+    "evidence_url": "https://core.telegram.org/bots/api",
+    "confidence": "high"
+  },
+  {
+    "id": 28,
+    "name": "WhatsApp Business",
+    "category": "Communications and Messaging",
+    "one_liner": "Meta's business messaging platform enabling automated/templated messaging with customers over WhatsApp.",
+    "auth_methods": [
+      "OAuth2",
+      "Token"
+    ],
+    "self_serve": "approval-required",
+    "self_serve_detail": "Test-mode messaging to a handful of verified numbers is available immediately, but production access requires Meta Business verification, phone number registration, and message template approval.",
+    "api_surface": "REST-based Cloud API (and legacy On-Premises API) covering messages, templates, media, webhooks; comprehensive documentation but compliance/approval layer adds complexity.",
+    "has_mcp": "true",
+    "mcp_detail": "Community MCP servers exist for the Cloud API.",
+    "buildability_verdict": "buildable-with-caveats",
+    "main_blocker": "Meta business verification and message template/app review needed for production",
+    "evidence_url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/get-started",
+    "confidence": "high"
+  },
+  {
+    "id": 29,
+    "name": "Aircall",
+    "category": "Communications and Messaging",
+    "one_liner": "Cloud-based business phone system for sales and support teams with call and SMS APIs.",
+    "auth_methods": [
+      "OAuth2",
+      "Basic Auth"
+    ],
+    "self_serve": "paid-plan-required",
+    "self_serve_detail": "API/messaging access is gated behind Aircall's Professional plan, and a distributable OAuth integration additionally requires Aircall to issue partner client credentials.",
+    "api_surface": "REST Public API covering calls, contacts, numbers, users, messaging with webhooks; well documented via a dedicated developer portal.",
+    "has_mcp": "true",
+    "mcp_detail": "Community MCP server exists; no first-party confirmed.",
+    "buildability_verdict": "buildable-with-caveats",
+    "main_blocker": "API access requires paid Professional plan; OAuth apps need Aircall-issued credentials",
+    "evidence_url": "https://developer.aircall.io/tutorials/how-aircall-oauth-flow-works/",
+    "confidence": "medium"
+  },
+  {
+    "id": 30,
+    "name": "Vonage",
+    "category": "Communications and Messaging",
+    "one_liner": "Communications platform (formerly Nexmo) offering programmable SMS, voice, video, and verification APIs.",
+    "auth_methods": [
+      "API Key",
+      "Basic Auth",
+      "Other"
+    ],
+    "self_serve": "self-serve-trial",
+    "self_serve_detail": "Signing up immediately provides an API key/secret in the Dashboard with free trial credit; JWT/Application-based auth and higher volume usage require additional setup and paid usage.",
+    "api_surface": "Broad set of REST APIs (SMS, Verify, Voice, Video, Number Insight) with multiple auth schemes; extensive, well-organized documentation.",
+    "has_mcp": "true",
+    "mcp_detail": "Official Vonage MCP resources published on Vonage's GitHub org.",
+    "buildability_verdict": "ready-today",
+    "main_blocker": "none",
+    "evidence_url": "https://developer.vonage.com/en/getting-started/concepts/authentication",
+    "confidence": "high"
+  },
+  {
+    "id": 31,
+    "name": "Google Ads",
+    "category": "Marketing, Ads, Email and Social",
+    "one_liner": "Google's advertising platform API for managing search, display, video, and shopping ad campaigns programmatically.",
+    "auth_methods": [
+      "OAuth2"
+    ],
+    "self_serve": "approval-required",
+    "self_serve_detail": "Every integration needs a Google-approved 'developer token' in addition to OAuth2 credentials; new tokens default to restricted Test Account Access or limited Basic production access until Google manually reviews and upgrades the level.",
+    "api_surface": "Mature REST and gRPC API (v20+) covering campaigns, ad groups, keywords, reporting (GAQL), conversions, and audiences; extremely broad and very well documented with client libraries in 7+ languages.",
+    "has_mcp": "true",
+    "mcp_detail": "Official open-source Google Ads API MCP server (read-only, GAQL-based) documented at developers.google.com/google-ads/api/docs/developer-toolkit/mcp-server.",
+    "buildability_verdict": "buildable-with-caveats",
+    "main_blocker": "Developer token approval gate before production write access is usable",
+    "evidence_url": "https://developers.google.com/google-ads/api/docs/api-policy/developer-token",
+    "confidence": "high"
+  },
+  {
+    "id": 32,
+    "name": "Meta Ads",
+    "category": "Marketing, Ads, Email and Social",
+    "one_liner": "Facebook/Instagram advertising API (Marketing API) for creating and managing ad campaigns, audiences, and performance reporting.",
+    "auth_methods": [
+      "OAuth2"
+    ],
+    "self_serve": "approval-required",
+    "self_serve_detail": "Apps start on Standard Access limited to the developer's own ad accounts; managing other clients' accounts requires Advanced Access, which needs Meta App Review plus business verification.",
+    "api_surface": "REST-based Graph API with a very large surface (campaigns, ad sets, ads, creatives, insights, custom/lookalike audiences, catalogs); well documented with versioned releases, though App Review adds friction.",
+    "has_mcp": "true",
+    "mcp_detail": "Meta announced an official 'Meta Ads AI connector' MCP server/CLI in open beta; numerous third-party MCP servers also exist.",
+    "buildability_verdict": "buildable-with-caveats",
+    "main_blocker": "App Review + business verification required for Advanced Access to manage others' ad accounts",
+    "evidence_url": "https://developers.facebook.com/docs/permissions/",
+    "confidence": "high"
+  },
+  {
+    "id": 33,
+    "name": "LinkedIn Ads",
+    "category": "Marketing, Ads, Email and Social",
+    "one_liner": "LinkedIn's Marketing/Advertising API for managing ad campaigns, audiences, and conversion tracking on LinkedIn.",
+    "auth_methods": [
+      "OAuth2"
+    ],
+    "self_serve": "approval-required",
+    "self_serve_detail": "Open to 'approved developers' but every Marketing Developer Platform application requires manual LinkedIn vetting of app and company, reportedly taking 4 weeks to 4 months.",
+    "api_surface": "REST API (versioned) covering campaigns, creatives, analytics, matched audiences, conversions; reasonably documented but tiered (some sub-APIs further restricted).",
+    "has_mcp": "false",
+    "mcp_detail": "No official LinkedIn Ads MCP server found; only unofficial/community servers exist with no first-party endorsement.",
+    "buildability_verdict": "blocked",
+    "main_blocker": "Manual multi-week-to-month LinkedIn developer/app vetting before any production access",
+    "evidence_url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+    "confidence": "medium"
+  },
+  {
+    "id": 34,
+    "name": "GoHighLevel",
+    "category": "Marketing, Ads, Email and Social",
+    "one_liner": "All-in-one white-label CRM, marketing automation, and funnel platform for agencies, with a public API for contacts, pipelines, calendars, and workflows.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key"
+    ],
+    "self_serve": "paid-plan-required",
+    "self_serve_detail": "API v2 uses OAuth2, but general API/marketplace access is gated behind Unlimited ($297/mo) or SaaS Pro ($497/mo) plans — the entry Starter ($97/mo) plan lacks API access.",
+    "api_surface": "REST API (v2, OAuth2) covering contacts, opportunities, calendars, conversations, workflows; broad and actively documented with a public GitHub docs repo.",
+    "has_mcp": "true",
+    "mcp_detail": "Official hosted MCP server at services.leadconnectorhq.com/mcp (included on Unlimited/SaaS Pro plans), plus community MCP servers.",
+    "buildability_verdict": "buildable-with-caveats",
+    "main_blocker": "Full API/MCP access requires a paid Unlimited or SaaS Pro subscription",
+    "evidence_url": "https://marketplace.gohighlevel.com/docs/",
+    "confidence": "medium"
+  },
+  {
+    "id": 35,
+    "name": "Mailchimp",
+    "category": "Marketing, Ads, Email and Social",
+    "one_liner": "Email marketing and marketing automation platform with a REST API for campaigns, audiences, and reporting.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key"
+    ],
+    "self_serve": "self-serve-free",
+    "self_serve_detail": "Any account holder can immediately self-generate an API key from Account > Extras > API Keys with no approval process; OAuth2 available for third-party apps needing delegated access.",
+    "api_surface": "REST 'Marketing API' covering campaigns, audiences/lists, automations, reports, e-commerce; broad and thoroughly documented.",
+    "has_mcp": "false",
+    "mcp_detail": "Official MCP server covers only Mailchimp Transactional (Mandrill), not the core Marketing platform; community servers exist for the Marketing API.",
+    "buildability_verdict": "ready-today",
+    "main_blocker": "none",
+    "evidence_url": "https://mailchimp.com/developer/marketing/docs/fundamentals/",
+    "confidence": "high"
+  },
+  {
+    "id": 36,
+    "name": "Klaviyo",
+    "category": "Marketing, Ads, Email and Social",
+    "one_liner": "E-commerce-focused email and SMS marketing automation platform with an API for profiles, campaigns, and flows.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key"
+    ],
+    "self_serve": "self-serve-free",
+    "self_serve_detail": "Any account can generate a private API key instantly for read/write access with no review; OAuth2 self-serve for building public/marketplace apps.",
+    "api_surface": "REST JSON:API-style API covering profiles, lists/segments, campaigns, flows, events, catalogs; large surface, very well documented with a versioned changelog.",
+    "has_mcp": "true",
+    "mcp_detail": "Official hosted remote MCP server at mcp.klaviyo.com/mcp, documented at developers.klaviyo.com, available via OAuth to all customers.",
+    "buildability_verdict": "ready-today",
+    "main_blocker": "none",
+    "evidence_url": "https://developers.klaviyo.com/en/docs/authenticate_",
+    "confidence": "high"
+  },
+  {
+    "id": 37,
+    "name": "systeme.io",
+    "category": "Marketing, Ads, Email and Social",
+    "one_liner": "All-in-one funnel builder, email marketing, and course/membership platform aimed at small businesses and marketers.",
+    "auth_methods": [
+      "API Key"
+    ],
+    "self_serve": "self-serve-free",
+    "self_serve_detail": "Users can self-generate a public API key from account settings (up to 3 keys, 90-day expiry) with no approval step; core endpoints usable on the free plan (30 req/min limit).",
+    "api_surface": "Smaller REST API covering contacts, tags, custom fields, funnels, price plans, coupons; narrower breadth than larger competitors but clearly documented.",
+    "has_mcp": "true",
+    "mcp_detail": "Official MCP server (user-generated MCP keys connecting to Claude/ChatGPT), documented in help center.",
+    "buildability_verdict": "ready-today",
+    "main_blocker": "none",
+    "evidence_url": "https://developer.systeme.io/reference/api",
+    "confidence": "medium"
+  },
+  {
+    "id": 38,
+    "name": "Pinterest",
+    "category": "Marketing, Ads, Email and Social",
+    "one_liner": "Visual discovery/social platform API for managing pins, boards, ad campaigns, and analytics.",
+    "auth_methods": [
+      "OAuth2"
+    ],
+    "self_serve": "approval-required",
+    "self_serve_detail": "Every app must apply for Trial access (reviewed each business day, free) before real API calls; Trial-created pins are hidden from the public. Standard access requires further review including a demo video.",
+    "api_surface": "REST API v5 covering pins, boards, ads, catalogs, analytics, trends; free (no paid tier), reasonably well documented.",
+    "has_mcp": "false",
+    "mcp_detail": "No official Pinterest MCP server found; only unofficial community servers exist.",
+    "buildability_verdict": "buildable-with-caveats",
+    "main_blocker": "Trial access review gate, and Standard access needed for publicly visible actions",
+    "evidence_url": "https://developers.pinterest.com/docs/key-concepts/access-tiers/",
+    "confidence": "medium"
+  },
+  {
+    "id": 39,
+    "name": "Threads (Meta)",
+    "category": "Marketing, Ads, Email and Social",
+    "one_liner": "Meta's text-based social platform API for publishing posts/replies and retrieving basic insights.",
+    "auth_methods": [
+      "OAuth2"
+    ],
+    "self_serve": "approval-required",
+    "self_serve_detail": "Every request requires a user access token via OAuth2; before publishing to production accounts beyond test users, Meta requires Tech Provider Verification plus standard App Review for scopes like threads_content_publish.",
+    "api_surface": "REST API (graph.threads.net/v1.0) with a comparatively small surface: media containers, publishing (2-step flow), replies, basic insights; still a relatively new API (launched mid-2024).",
+    "has_mcp": "false",
+    "mcp_detail": "No official Meta MCP server for Threads found; only unofficial community/third-party servers exist.",
+    "buildability_verdict": "buildable-with-caveats",
+    "main_blocker": "Tech Provider Verification and App Review required for production publishing",
+    "evidence_url": "https://developers.facebook.com/docs/threads",
+    "confidence": "medium"
+  },
+  {
+    "id": 40,
+    "name": "SendGrid",
+    "category": "Marketing, Ads, Email and Social",
+    "one_liner": "Twilio-owned transactional and marketing email delivery platform with a REST API for sending, templates, and contact management.",
+    "auth_methods": [
+      "API Key"
+    ],
+    "self_serve": "self-serve-free",
+    "self_serve_detail": "Any account (including free tier) can self-generate a scoped API key instantly from Settings > API Keys with no approval process, used as a Bearer token.",
+    "api_surface": "Mature REST v3 API covering mail send, templates, contacts/marketing campaigns, stats, account/API-key management; broad and very well documented.",
+    "has_mcp": "false",
+    "mcp_detail": "No official SendGrid-specific MCP server; Twilio's official MCP server covers core Programmable APIs but not SendGrid's v3 email API — only community servers exist for SendGrid.",
+    "buildability_verdict": "ready-today",
+    "main_blocker": "none",
+    "evidence_url": "https://www.twilio.com/docs/sendgrid/for-developers/sending-email/authentication",
+    "confidence": "high"
+  },
+  {
+    "id": 41,
+    "name": "Shopify",
+    "category": "Ecommerce",
+    "one_liner": "Hosted ecommerce platform letting merchants create online stores, manage products/orders, and process payments.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key"
+    ],
+    "self_serve": "self-serve-free",
+    "self_serve_detail": "Anyone can create a free Partner account and build/install a custom or public app using OAuth2 without needing platform approval for private/custom apps.",
+    "api_surface": "GraphQL Admin API (recommended, actively developed, covering products/customers/orders/inventory/fulfillment), a legacy REST Admin API being phased out, plus a Storefront API (GraphQL) and Functions/extensions APIs. Extensive, high-quality documentation.",
+    "has_mcp": "true",
+    "mcp_detail": "Official MCP support documented by Shopify.",
+    "buildability_verdict": "ready-today",
+    "main_blocker": "none",
+    "evidence_url": "https://shopify.dev/docs/apps/build/authentication-authorization",
+    "confidence": "high"
+  },
+  {
+    "id": 42,
+    "name": "WooCommerce",
+    "category": "Ecommerce",
+    "one_liner": "Open-source ecommerce plugin for WordPress that turns a WordPress site into an online store.",
+    "auth_methods": [
+      "API Key",
+      "Basic Auth",
+      "OAuth2"
+    ],
+    "self_serve": "self-serve-free",
+    "self_serve_detail": "Store admins generate Consumer Key/Secret REST API credentials for free directly in the WordPress dashboard; no approval or paid tier required, though it requires self-hosting WordPress+WooCommerce.",
+    "api_surface": "REST API with broad coverage of products, orders, customers, coupons, reports; also ships native developer-preview MCP-oriented 'abilities' layered on the REST API.",
+    "has_mcp": "true",
+    "mcp_detail": "Developer-preview MCP layer on top of the REST API.",
+    "buildability_verdict": "ready-today",
+    "main_blocker": "none",
+    "evidence_url": "https://woocommerce.com/document/woocommerce-rest-api/",
+    "confidence": "high"
+  },
+  {
+    "id": 43,
+    "name": "BigCommerce",
+    "category": "Ecommerce",
+    "one_liner": "SaaS ecommerce platform for building and managing online stores.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key",
+      "Token"
+    ],
+    "self_serve": "self-serve-trial",
+    "self_serve_detail": "Developers can sign up for a free sandbox/trial store and generate API account tokens or build OAuth apps without platform approval for private apps.",
+    "api_surface": "REST Management API (broad: catalog, orders, customers, carts) plus a GraphQL Storefront API; comprehensive documentation.",
+    "has_mcp": "unclear",
+    "mcp_detail": "Not confirmed either way.",
+    "buildability_verdict": "ready-today",
+    "main_blocker": "none",
+    "evidence_url": "https://docs.bigcommerce.com/docs/rest-authentication",
+    "confidence": "medium"
+  },
+  {
+    "id": 44,
+    "name": "Salesforce Commerce Cloud",
+    "category": "Ecommerce",
+    "one_liner": "Enterprise ecommerce platform (B2C Commerce) for large-scale online retail operations.",
+    "auth_methods": [
+      "OAuth2"
+    ],
+    "self_serve": "paid-plan-required",
+    "self_serve_detail": "API access (SCAPI Shopper/Admin APIs using OAuth2) is only usable by organizations that already have a licensed, provisioned B2C Commerce instance — no free public signup.",
+    "api_surface": "Multiple REST API families under SCAPI (Shopper, Admin, Data APIs) plus a legacy OCAPI; broad coverage, well documented but oriented toward licensed customers/partners.",
+    "has_mcp": "true",
+    "mcp_detail": "Official MCP support documented by Salesforce.",
+    "buildability_verdict": "buildable-with-caveats",
+    "main_blocker": "Requires an existing licensed SFCC instance, not open self-signup",
+    "evidence_url": "https://developer.salesforce.com/docs/commerce/commerce-api/guide/custom-api-authentication.html",
+    "confidence": "medium"
+  },
+  {
+    "id": 45,
+    "name": "Magento (Adobe Commerce)",
+    "category": "Ecommerce",
+    "one_liner": "Ecommerce platform available as a free open-source edition or a paid enterprise (Adobe Commerce) edition.",
+    "auth_methods": [
+      "OAuth2",
+      "Token",
+      "Other"
+    ],
+    "self_serve": "paid-plan-required",
+    "self_serve_detail": "Magento Open Source is free/self-hosted with full API access, but Adobe Commerce is enterprise software licensed at roughly $22,000-$190,000+/year.",
+    "api_surface": "Wide REST API for admin/customer/guest operations (fullest on-premise, reduced on Cloud), plus a GraphQL API for storefront use cases; thorough but split across deployment models.",
+    "has_mcp": "unclear",
+    "mcp_detail": "Not confirmed either way.",
+    "buildability_verdict": "buildable-with-caveats",
+    "main_blocker": "Adobe Commerce edition requires costly enterprise licensing",
+    "evidence_url": "https://developer.adobe.com/commerce/webapi/rest/",
+    "confidence": "medium"
+  },
+  {
+    "id": 46,
+    "name": "Squarespace",
+    "category": "Ecommerce",
+    "one_liner": "Website builder with integrated ecommerce (Squarespace Commerce) for selling products online.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key"
+    ],
+    "self_serve": "paid-plan-required",
+    "self_serve_detail": "Generating an API key requires at least a Core plan, but the Commerce APIs (Orders, Inventory, Transactions) are gated to the Commerce Advanced plan specifically.",
+    "api_surface": "REST Commerce APIs (orders, products, inventory, transactions) plus webhooks; a separate official Squarespace MCP server currently only exposes domain-name tools, not full commerce.",
+    "has_mcp": "true",
+    "mcp_detail": "Official MCP server exists but is limited to domain-name tools, not commerce.",
+    "buildability_verdict": "buildable-with-caveats",
+    "main_blocker": "Commerce API access requires the Commerce Advanced paid plan",
+    "evidence_url": "https://developers.squarespace.com/commerce-apis/authentication-and-permissions",
+    "confidence": "medium"
+  },
+  {
+    "id": 47,
+    "name": "Ecwid",
+    "category": "Ecommerce",
+    "one_liner": "Ecommerce platform that lets businesses add an online store to any existing website or social channel.",
+    "auth_methods": [
+      "OAuth2",
+      "Token"
+    ],
+    "self_serve": "self-serve-free",
+    "self_serve_detail": "Developers can freely register apps and obtain OAuth2 access tokens (private full-access or public read-only) without needing prior approval.",
+    "api_surface": "REST API (JSON) covering products, orders, customers, store details; public reference and GitHub docs repo, rate-limited to 600 req/min per token.",
+    "has_mcp": "unclear",
+    "mcp_detail": "Not confirmed either way.",
+    "buildability_verdict": "ready-today",
+    "main_blocker": "none",
+    "evidence_url": "https://docs.ecwid.com/api-reference",
+    "confidence": "medium"
+  },
+  {
+    "id": 48,
+    "name": "Gumroad",
+    "category": "Ecommerce",
+    "one_liner": "Platform for creators to sell digital products, memberships, and services directly to consumers.",
+    "auth_methods": [
+      "OAuth2"
+    ],
+    "self_serve": "self-serve-free",
+    "self_serve_detail": "Any account holder can register an OAuth application and obtain access tokens without approval.",
+    "api_surface": "REST v2 API covering products, sales, subscribers, offer codes, license keys, customers/account info; small in scope but functional documentation.",
+    "has_mcp": "false",
+    "mcp_detail": "No MCP server found.",
+    "buildability_verdict": "ready-today",
+    "main_blocker": "none",
+    "evidence_url": "https://app.gumroad.com/api",
+    "confidence": "medium"
+  },
+  {
+    "id": 49,
+    "name": "Amazon Selling Partner",
+    "category": "Ecommerce",
+    "one_liner": "Amazon Selling Partner API (SP-API) lets developers build applications that interact with Amazon seller/vendor accounts for orders, listings, inventory, and more.",
+    "auth_methods": [
+      "OAuth2",
+      "Other"
+    ],
+    "self_serve": "approval-required",
+    "self_serve_detail": "Building an SP-API app requires developer registration, application review/authorization against a real Amazon Seller or Vendor Central account, and for public apps, Amazon's app review process.",
+    "api_surface": "40+ API sections covering orders, FBA, catalog, listings, pricing, finances, reports, feeds, notifications, shipping, vendor-specific APIs; extensive but complex auth/registration flow (LWA + AWS SigV4).",
+    "has_mcp": "true",
+    "mcp_detail": "MCP references found for SP-API.",
+    "buildability_verdict": "buildable-with-caveats",
+    "main_blocker": "Requires an approved seller/developer registration before API access",
+    "evidence_url": "https://developer-docs.amazon.com/sp-api/",
+    "confidence": "medium"
+  },
+  {
+    "id": 50,
+    "name": "fanbasis",
+    "category": "Ecommerce",
+    "one_liner": "Fanbasis (rebranded to 'Commas' in July 2026) is a payments/checkout infrastructure platform for creators offering checkout links, subscriptions, and BNPL financing.",
+    "auth_methods": [
+      "API Key"
+    ],
+    "self_serve": "approval-required",
+    "self_serve_detail": "Historically invite-only; publicly rebranded to Commas in July 2026 announcing an open platform, but self-serve developer API signup could not be confirmed — the developer docs portal sits behind a login and specific pages 404'd during research.",
+    "api_surface": "A public API reference exists (branded 'Commas API Reference') reportedly covering checkout sessions, webhooks, customers, subscriptions, discount codes per third-party sources, but the actual endpoint/auth documentation content could not be loaded to confirm depth or quality.",
+    "has_mcp": "unclear",
+    "mcp_detail": "Only a generic Zapier action wrapper found, no dedicated MCP server confirmed.",
+    "buildability_verdict": "blocked",
+    "main_blocker": "No verifiable public API/auth documentation found — docs portal is login-gated and pages returned 404s during research",
+    "evidence_url": "https://apidocs.fan/",
+    "confidence": "low"
+  },
+  {
+    "id": 51,
+    "name": "DataForSEO",
+    "category": "Data, SEO and Scraping",
+    "one_liner": "A comprehensive SEO/SERP data provider offering APIs for search rankings, keywords, backlinks, on-page audits, business listings, and app store data.",
+    "auth_methods": [
+      "Basic Auth",
+      "API Key"
+    ],
+    "self_serve": "self-serve-free",
+    "self_serve_detail": "Offers a free unlimited trial with instant self-serve registration, no sales contact required.",
+    "api_surface": "Broad REST API (JSON/XML/HTML) spanning SERP, Keywords Data, Labs, Domain Analytics, Backlinks, On-Page/Lighthouse, Business Data, App Data; extensively documented with per-endpoint reference pages.",
+    "has_mcp": "true",
+    "mcp_detail": "Official MCP server (dataforseo/mcp-server-typescript on GitHub).",
+    "buildability_verdict": "ready-today",
+    "main_blocker": "none",
+    "evidence_url": "https://docs.dataforseo.com/v3/",
+    "confidence": "high"
+  },
+  {
+    "id": 52,
+    "name": "SE Ranking",
+    "category": "Data, SEO and Scraping",
+    "one_liner": "An SEO platform providing rank tracking, keyword research, backlink, and site audit data via API, plus project management automation.",
+    "auth_methods": [
+      "API Key"
+    ],
+    "self_serve": "self-serve-trial",
+    "self_serve_detail": "A 14-day free trial (no credit card) grants an API key with 100K credits, but ongoing use requires a paid plan or pay-as-you-go credits.",
+    "api_surface": "REST API split into Data API (keyword research, backlinks, domain analysis, site audit) and Project API (rank tracking automation); documented with rate limits.",
+    "has_mcp": "true",
+    "mcp_detail": "Native MCP server access included with API/trial accounts per vendor docs.",
+    "buildability_verdict": "ready-today",
+    "main_blocker": "none",
+    "evidence_url": "https://seranking.com/api/how-to-get-api/",
+    "confidence": "high"
+  },
+  {
+    "id": 53,
+    "name": "Ahrefs",
+    "category": "Data, SEO and Scraping",
+    "one_liner": "A well-known SEO toolset (backlinks, keywords, rank tracking, site audit) exposing a REST API for programmatic access to its data.",
+    "auth_methods": [
+      "API Key"
+    ],
+    "self_serve": "paid-plan-required",
+    "self_serve_detail": "API access is bundled into paid Lite/Standard/Advanced plans; full/unlimited API access requires the non-self-serve Enterprise plan arranged via sales.",
+    "api_surface": "REST API covering backlinks, keyword research/rank tracking, domain/organic traffic metrics, brand-visibility monitoring, site audit; well documented with an API key management UI.",
+    "has_mcp": "true",
+    "mcp_detail": "Documentation references an MCP integration alongside Data Studio connectors.",
+    "buildability_verdict": "buildable-with-caveats",
+    "main_blocker": "Full API tiers require a paid plan; unlimited/enterprise access is sales-gated",
+    "evidence_url": "https://docs.ahrefs.com/",
+    "confidence": "medium"
+  },
+  {
+    "id": 54,
+    "name": "MrScraper",
+    "category": "Data, SEO and Scraping",
+    "one_liner": "A smaller AI-assisted web scraping platform offering scraping agents, bulk scraping, and proxy-routed data extraction via API.",
+    "auth_methods": [
+      "API Key",
+      "Token"
+    ],
+    "self_serve": "self-serve-trial",
+    "self_serve_detail": "Signup via app.mrscraper.com dashboard with a small free tier (~100 tokens); sources conflict on trial availability, sustained use needs a paid token plan (from $49/mo).",
+    "api_surface": "REST API covering AI scraping agents, manual scraping workflows, bulk/URL operations, storage integration, scheduling, proxy/cookie management; Python/Node SDKs but much thinner doc set than larger players.",
+    "has_mcp": "false",
+    "mcp_detail": "No evidence found of an official or community MCP server.",
+    "buildability_verdict": "buildable-with-caveats",
+    "main_blocker": "Thin documentation and a small/niche player with conflicting trial/pricing info",
+    "evidence_url": "https://docs.mrscraper.com/",
+    "confidence": "low"
+  },
+  {
+    "id": 55,
+    "name": "Apify",
+    "category": "Data, SEO and Scraping",
+    "one_liner": "A large marketplace/platform for web scraping and automation 'Actors' (serverless scrapers) with a full REST API to run and manage them.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key",
+      "Other"
+    ],
+    "self_serve": "self-serve-free",
+    "self_serve_detail": "Free account signup grants an API token immediately from the Console, with a free usage tier before any paid plan is needed.",
+    "api_surface": "Extensive, well-documented REST API (full OpenAPI spec) covering Actors, Storage (datasets, key-value stores, request queues), Webhooks, Scheduling, Logs; official SDKs in 6+ languages.",
+    "has_mcp": "true",
+    "mcp_detail": "Official Apify MCP server hosted at mcp.apify.com, letting agents call any Actor as a tool.",
+    "buildability_verdict": "ready-today",
+    "main_blocker": "none",
+    "evidence_url": "https://docs.apify.com/api/v2",
+    "confidence": "high"
+  },
+  {
+    "id": 56,
+    "name": "Firecrawl",
+    "category": "Data, SEO and Scraping",
+    "one_liner": "A developer-focused web scraping/crawling API that converts web pages into clean markdown or structured JSON for LLM use.",
+    "auth_methods": [
+      "API Key"
+    ],
+    "self_serve": "self-serve-free",
+    "self_serve_detail": "Offers limited keyless access for basic requests plus a free account tier from the dashboard for an API key with higher rate limits.",
+    "api_surface": "Clean, well-documented REST API with Scrape, Search, Crawl, Map, Parse, Interact, and an autonomous Agent endpoint.",
+    "has_mcp": "true",
+    "mcp_detail": "Official Firecrawl MCP server, installable via npx, widely used with Claude/Cursor.",
+    "buildability_verdict": "ready-today",
+    "main_blocker": "none",
+    "evidence_url": "https://docs.firecrawl.dev/introduction",
+    "confidence": "high"
+  },
+  {
+    "id": 57,
+    "name": "Bright Data",
+    "category": "Data, SEO and Scraping",
+    "one_liner": "A large web-data infrastructure provider offering proxies, unblocking, browser automation, and structured 'web data' scraping APIs.",
+    "auth_methods": [
+      "Token",
+      "API Key"
+    ],
+    "self_serve": "self-serve-free",
+    "self_serve_detail": "New users get 5,000 free credits/month with no credit card required, and can generate a bearer-token API key immediately from the dashboard.",
+    "api_surface": "REST 'Web access APIs' covering Web Unlocker, SERP API, Scraping Browser, pre-built dataset endpoints, and proxy infrastructure management.",
+    "has_mcp": "true",
+    "mcp_detail": "Official Bright Data MCP server exposing ~69 tools, hosted remotely or run locally via npm.",
+    "buildability_verdict": "ready-today",
+    "main_blocker": "none",
+    "evidence_url": "https://docs.brightdata.com/api-reference/authentication",
+    "confidence": "high"
+  },
+  {
+    "id": 58,
+    "name": "Sherlock",
+    "category": "Data, SEO and Scraping",
+    "one_liner": "An open-source CLI tool that hunts for a given username across 400+ social networks to find matching accounts (OSINT).",
+    "auth_methods": [
+      "N/A - no public API"
+    ],
+    "self_serve": "not-applicable",
+    "self_serve_detail": "Not a hosted SaaS product; it is an MIT-licensed Python CLI tool (pip/pipx/Docker) with no official hosted API or account system.",
+    "api_surface": "No public API. Local/self-hosted script; no vendor-provided REST/GraphQL surface to build a Composio tool against beyond wrapping the CLI itself.",
+    "has_mcp": "false",
+    "mcp_detail": "No official MCP server; the project is a CLI tool, not a service.",
+    "buildability_verdict": "blocked",
+    "main_blocker": "No hosted API exists at all — it's a local open-source CLI tool, not a SaaS",
+    "evidence_url": "https://github.com/sherlock-project/sherlock",
+    "confidence": "high"
+  },
+  {
+    "id": 59,
+    "name": "Waterfall.io",
+    "category": "Data, SEO and Scraping",
+    "one_liner": "A B2B contact/company data enrichment API that aggregates 30+ data vendors to find and verify emails, phone numbers, and firmographic data.",
+    "auth_methods": [
+      "API Key"
+    ],
+    "self_serve": "self-serve-trial",
+    "self_serve_detail": "Offers a 14-day free trial startable from the website; every signed-up user automatically receives an API key, though full pricing is usage-based and reportedly needs a sales conversation.",
+    "api_surface": "REST API with 13 documented endpoints: contact/company search and enrichment, verification, admin (API keys, webhooks, reporting); docs reasonably clear given the niche size.",
+    "has_mcp": "false",
+    "mcp_detail": "No evidence of an official or community MCP server found.",
+    "buildability_verdict": "buildable-with-caveats",
+    "main_blocker": "Small/niche vendor; pricing opacity and unclear ongoing-cost/limits beyond the trial",
+    "evidence_url": "https://docs.waterfall.io/v1/introduction",
+    "confidence": "medium"
+  },
+  {
+    "id": 60,
+    "name": "Clay",
+    "category": "Data, SEO and Scraping",
+    "one_liner": "A go-to-market data enrichment and workflow platform combining 150+ data providers, AI research agents, and spreadsheet-like 'tables' for prospecting.",
+    "auth_methods": [
+      "API Key",
+      "Token",
+      "Other"
+    ],
+    "self_serve": "self-serve-trial",
+    "self_serve_detail": "Self-serve signup with a free/trial tier for the core product, but full programmatic API access (Tables API) is Enterprise-tier, with no official maintained SDKs.",
+    "api_surface": "REST-style developer API covering Searches, Routines, and Tables (Enterprise-only); documentation fragmented across two doc sites.",
+    "has_mcp": "true",
+    "mcp_detail": "Official hosted remote MCP server at api.clay.com/v3/mcp, exposing 150+ data providers to Claude/ChatGPT/Codex.",
+    "buildability_verdict": "buildable-with-caveats",
+    "main_blocker": "Table-level API access is Enterprise-gated and auth/API docs are fragmented across two doc sites",
+    "evidence_url": "https://developers.clay.com/",
+    "confidence": "medium"
+  },
+  {
+    "id": 61,
+    "name": "GitHub",
+    "category": "Developer, Infra and Data platforms",
+    "one_liner": "Git-based code hosting platform with issues, pull requests, Actions CI/CD, and a full REST/GraphQL API surface for automating software development workflows.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key",
+      "Basic Auth",
+      "Token"
+    ],
+    "self_serve": "self-serve-free",
+    "self_serve_detail": "Any free account can generate a fine-grained or classic Personal Access Token instantly from account settings with no plan or approval required.",
+    "api_surface": "Very broad: mature REST API covering repos, issues, PRs, Actions, security/Dependabot, orgs, plus a parallel GraphQL API; both extensively and clearly documented.",
+    "has_mcp": "true",
+    "mcp_detail": "Official GitHub MCP server.",
+    "buildability_verdict": "ready-today",
+    "main_blocker": "none",
+    "evidence_url": "https://docs.github.com/en/rest/overview/authenticating-to-the-rest-api",
+    "confidence": "high"
+  },
+  {
+    "id": 62,
+    "name": "Vercel",
+    "category": "Developer, Infra and Data platforms",
+    "one_liner": "Frontend cloud platform for deploying and hosting web apps, offering project/deployment management via a REST API.",
+    "auth_methods": [
+      "OAuth2",
+      "Token"
+    ],
+    "self_serve": "self-serve-free",
+    "self_serve_detail": "Personal Access Tokens can be created free from the Hobby-plan account settings or via the API/CLI with no payment or approval needed.",
+    "api_surface": "Broad REST API covering deployments, projects, domains, env vars, access groups, teams, analytics; no GraphQL, well organized reference.",
+    "has_mcp": "true",
+    "mcp_detail": "Official Vercel MCP server.",
+    "buildability_verdict": "ready-today",
+    "main_blocker": "none",
+    "evidence_url": "https://vercel.com/docs/rest-api/authentication/create-an-auth-token",
+    "confidence": "high"
+  },
+  {
+    "id": 63,
+    "name": "Netlify",
+    "category": "Developer, Infra and Data platforms",
+    "one_liner": "Platform for building, deploying, and hosting static sites and web apps with a REST API for sites, deploys, forms, and env vars.",
+    "auth_methods": [
+      "OAuth2",
+      "Token"
+    ],
+    "self_serve": "self-serve-free",
+    "self_serve_detail": "Free-tier users can generate a Personal Access Token immediately; OAuth2 apps are also self-registerable without approval.",
+    "api_surface": "Full REST API with OpenAPI spec covering sites, deploys, env vars, forms, hooks, snippets; REST-only, clearly documented with interactive reference.",
+    "has_mcp": "true",
+    "mcp_detail": "Official Netlify MCP server.",
+    "buildability_verdict": "ready-today",
+    "main_blocker": "none",
+    "evidence_url": "https://docs.netlify.com/api/get-started/",
+    "confidence": "high"
+  },
+  {
+    "id": 64,
+    "name": "Cloudflare",
+    "category": "Developer, Infra and Data platforms",
+    "one_liner": "Edge network platform (CDN, DNS, security, Workers, R2, Zero Trust) exposed through a very large REST API.",
+    "auth_methods": [
+      "API Key",
+      "Token"
+    ],
+    "self_serve": "self-serve-free",
+    "self_serve_detail": "Sign-up takes under 5 minutes with no credit card required, and API Tokens can be created immediately from the free-tier dashboard.",
+    "api_surface": "Extremely broad REST API — 2,500+ endpoints spanning DNS, Workers, R2, Zero Trust; thoroughly documented, no native GraphQL.",
+    "has_mcp": "true",
+    "mcp_detail": "Official Cloudflare MCP server.",
+    "buildability_verdict": "ready-today",
+    "main_blocker": "none",
+    "evidence_url": "https://developers.cloudflare.com/fundamentals/api/get-started/",
+    "confidence": "high"
+  },
+  {
+    "id": 65,
+    "name": "Supabase",
+    "category": "Developer, Infra and Data platforms",
+    "one_liner": "Open-source Firebase alternative (Postgres, Auth, Storage, Edge Functions) with a Management API for controlling projects/org resources.",
+    "auth_methods": [
+      "OAuth2",
+      "Token"
+    ],
+    "self_serve": "self-serve-free",
+    "self_serve_detail": "Personal Access Tokens for the Management API can be generated free from any account page; resources created fall under standard (including free-tier) pricing.",
+    "api_surface": "REST-only Management API (orgs, projects, database config, edge functions, storage, secrets, billing); well documented, but manages infra rather than row data — actual DB access goes through separate PostgREST/Postgres endpoints.",
+    "has_mcp": "true",
+    "mcp_detail": "Official Supabase MCP server.",
+    "buildability_verdict": "buildable-with-caveats",
+    "main_blocker": "Management API covers infra, not table data; data access needs separate per-project credentials",
+    "evidence_url": "https://supabase.com/docs/reference/api/introduction",
+    "confidence": "high"
+  },
+  {
+    "id": 66,
+    "name": "Neo4j",
+    "category": "Developer, Infra and Data platforms",
+    "one_liner": "Native graph database queried with Cypher, with a separate Aura cloud management REST API for provisioning instances.",
+    "auth_methods": [
+      "OAuth2",
+      "Basic Auth",
+      "Token"
+    ],
+    "self_serve": "self-serve-free",
+    "self_serve_detail": "Neo4j AuraDB has a free-forever tier, and all tiers can create Aura API credentials self-serve with no approval step.",
+    "api_surface": "Aura Management REST API (OAuth2 client-credentials, instance/project/tenant CRUD) is well documented; actual graph data access uses the Bolt protocol via drivers (Basic Auth), not REST — legacy REST API deprecated in 4.0.",
+    "has_mcp": "true",
+    "mcp_detail": "Official Neo4j MCP server.",
+    "buildability_verdict": "buildable-with-caveats",
+    "main_blocker": "Data queries require Bolt driver connections, not a REST endpoint",
+    "evidence_url": "https://neo4j.com/docs/aura/api/authentication/",
+    "confidence": "medium"
+  },
+  {
+    "id": 67,
+    "name": "Snowflake",
+    "category": "Developer, Infra and Data platforms",
+    "one_liner": "Cloud data warehouse platform queried and administered via the SQL API and various REST management APIs.",
+    "auth_methods": [
+      "OAuth2",
+      "Token",
+      "Other"
+    ],
+    "self_serve": "self-serve-trial",
+    "self_serve_detail": "Signup gives a 30-day/$400-credit trial with no credit card, but the account auto-suspends after the trial or credits run out and must convert to a paid account.",
+    "api_surface": "REST-based SQL API for statement execution plus additional REST APIs (Cortex, Snowpipe, object management); supports key-pair JWT, OAuth, and Workload Identity Federation; extensive but nontrivial setup.",
+    "has_mcp": "true",
+    "mcp_detail": "Official Snowflake MCP server.",
+    "buildability_verdict": "buildable-with-caveats",
+    "main_blocker": "No permanent free tier; trial expires and key-pair/JWT auth setup is nontrivial",
+    "evidence_url": "https://docs.snowflake.com/en/developer-guide/sql-api/authenticating",
+    "confidence": "medium"
+  },
+  {
+    "id": 68,
+    "name": "MongoDB Atlas",
+    "category": "Developer, Infra and Data platforms",
+    "one_liner": "Managed cloud MongoDB service with an Administration API for programmatically managing clusters, users, and projects.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key"
+    ],
+    "self_serve": "self-serve-free",
+    "self_serve_detail": "Atlas offers a free M0 cluster tier and API keys/service-account credentials can be created immediately with no approval or payment required.",
+    "api_surface": "REST Atlas Administration API (v1/v2) covering orgs, projects, clusters, users, backups, billing, alerts; well documented, but excludes reading/writing actual database data (needs separate database-user credentials).",
+    "has_mcp": "true",
+    "mcp_detail": "Official MongoDB Atlas MCP server.",
+    "buildability_verdict": "buildable-with-caveats",
+    "main_blocker": "Admin API doesn't cover data-plane queries, only cluster/project administration",
+    "evidence_url": "https://www.mongodb.com/docs/atlas/api/atlas-admin-api-ref/",
+    "confidence": "high"
+  },
+  {
+    "id": 69,
+    "name": "Datadog",
+    "category": "Developer, Infra and Data platforms",
+    "one_liner": "Observability platform (metrics, logs, traces, monitors, dashboards) accessible through a broad REST API.",
+    "auth_methods": [
+      "API Key"
+    ],
+    "self_serve": "self-serve-free",
+    "self_serve_detail": "Sign-up is self-serve with a free tier, but it caps at 5 hosts and 1-day retention with APM/logs excluded, so most useful API data requires a paid plan.",
+    "api_surface": "Large, well-documented REST API with official SDKs (Java, Python, Ruby, Go, TypeScript, Rust) covering metrics, logs, monitors, dashboards, incidents.",
+    "has_mcp": "true",
+    "mcp_detail": "Official Datadog MCP server.",
+    "buildability_verdict": "buildable-with-caveats",
+    "main_blocker": "Free tier excludes APM/logs; full API value needs a paid plan",
+    "evidence_url": "https://docs.datadoghq.com/api/latest/",
+    "confidence": "medium"
+  },
+  {
+    "id": 70,
+    "name": "Sentry",
+    "category": "Developer, Infra and Data platforms",
+    "one_liner": "Application error and performance monitoring platform with a web API for managing issues, releases, and events.",
+    "auth_methods": [
+      "OAuth2",
+      "Token",
+      "Basic Auth"
+    ],
+    "self_serve": "paid-plan-required",
+    "self_serve_detail": "Sentry's pricing page lists 'API' as a feature gated to the Team plan ($26/mo) and above — the free Developer plan (which includes MCP access) excludes general REST API access.",
+    "api_surface": "REST 'web API' (v0) covering organizations, teams, projects, issues, events, releases, dashboards, crons; well documented, OAuth2 auth-code and device-code flows plus auth tokens; no GraphQL.",
+    "has_mcp": "true",
+    "mcp_detail": "Official Sentry MCP server, included even on the free Developer plan.",
+    "buildability_verdict": "buildable-with-caveats",
+    "main_blocker": "Full REST API access requires upgrading off the free Developer plan",
+    "evidence_url": "https://sentry.io/pricing/",
+    "confidence": "medium"
+  },
+  {
+    "id": 71,
+    "name": "Notion",
+    "category": "Productivity and Project Management",
+    "one_liner": "All-in-one workspace app for notes, docs, wikis, and lightweight project tracking.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key"
+    ],
+    "self_serve": "self-serve-free",
+    "self_serve_detail": "Internal integrations get a bearer token instantly for free with no review; only public integrations require a Notion security review before publishing.",
+    "api_surface": "REST API covering pages, databases, blocks, users, comments, search; versioned via Notion-Version header, cleanly documented.",
+    "has_mcp": "true",
+    "mcp_detail": "Official MCP server at mcp.notion.com (github.com/makenotion).",
+    "buildability_verdict": "ready-today",
+    "main_blocker": "none",
+    "evidence_url": "https://developers.notion.com/reference/authentication",
+    "confidence": "high"
+  },
+  {
+    "id": 72,
+    "name": "Airtable",
+    "category": "Productivity and Project Management",
+    "one_liner": "Spreadsheet-database hybrid for organizing data and building lightweight apps/workflows.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key"
+    ],
+    "self_serve": "self-serve-free",
+    "self_serve_detail": "Personal Access Tokens are created free in the Developer Hub on any plan, including the free tier.",
+    "api_surface": "REST API scoped per-base with a metadata API and webhooks; well documented, rate limits vary by plan.",
+    "has_mcp": "true",
+    "mcp_detail": "Official MCP documentation published by Airtable support.",
+    "buildability_verdict": "ready-today",
+    "main_blocker": "none",
+    "evidence_url": "https://support.airtable.com/docs/creating-personal-access-tokens",
+    "confidence": "high"
+  },
+  {
+    "id": 73,
+    "name": "Linear",
+    "category": "Productivity and Project Management",
+    "one_liner": "Issue tracking and project management tool built for fast-moving software teams.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key"
+    ],
+    "self_serve": "self-serve-free",
+    "self_serve_detail": "Personal API keys can be generated instantly by any user, including on Linear's free plan.",
+    "api_surface": "GraphQL-only API at a single endpoint; no REST equivalent, extensively documented with schema explorer.",
+    "has_mcp": "true",
+    "mcp_detail": "Official MCP server at mcp.linear.app.",
+    "buildability_verdict": "ready-today",
+    "main_blocker": "none",
+    "evidence_url": "https://developers.linear.app/docs/graphql/working-with-the-graphql-api",
+    "confidence": "high"
+  },
+  {
+    "id": 74,
+    "name": "Jira",
+    "category": "Productivity and Project Management",
+    "one_liner": "Issue and project tracking software for agile software development teams.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key",
+      "Basic Auth"
+    ],
+    "self_serve": "self-serve-free",
+    "self_serve_detail": "Jira's free plan (up to 10 users) supports REST API access via Basic auth with an API token generated from id.atlassian.com, no sales contact needed.",
+    "api_surface": "Extensive, mature REST API (v3) plus OAuth 2.0 (3LO) apps; very thoroughly documented with interactive API browser.",
+    "has_mcp": "true",
+    "mcp_detail": "Official Atlassian MCP server at mcp.atlassian.com.",
+    "buildability_verdict": "ready-today",
+    "main_blocker": "none",
+    "evidence_url": "https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro/",
+    "confidence": "high"
+  },
+  {
+    "id": 75,
+    "name": "Asana",
+    "category": "Productivity and Project Management",
+    "one_liner": "Work management platform for tracking tasks, projects, and goals across teams.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key"
+    ],
+    "self_serve": "self-serve-free",
+    "self_serve_detail": "Any user can mint a Personal Access Token from the developer console for free; free-plan tokens are simply rate-limited lower.",
+    "api_surface": "REST API with broad resource coverage (tasks, projects, portfolios, goals, workspaces); well documented.",
+    "has_mcp": "true",
+    "mcp_detail": "Official MCP server at mcp.asana.com.",
+    "buildability_verdict": "ready-today",
+    "main_blocker": "none",
+    "evidence_url": "https://developers.asana.com/docs/authentication",
+    "confidence": "high"
+  },
+  {
+    "id": 76,
+    "name": "Monday.com",
+    "category": "Productivity and Project Management",
+    "one_liner": "Work OS for building custom boards, workflows, and project/process trackers.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key"
+    ],
+    "self_serve": "self-serve-free",
+    "self_serve_detail": "Full GraphQL API access, including a personal token from the Developer tab, is included on monday.com's free plan (2 users) and all paid tiers.",
+    "api_surface": "GraphQL-only API (v2), single endpoint, well documented with API reference and playground.",
+    "has_mcp": "true",
+    "mcp_detail": "Official MCP server at mcp.monday.com (github.com/mondaycom).",
+    "buildability_verdict": "ready-today",
+    "main_blocker": "none",
+    "evidence_url": "https://developer.monday.com/api-reference/docs/basics",
+    "confidence": "high"
+  },
+  {
+    "id": 77,
+    "name": "ClickUp",
+    "category": "Productivity and Project Management",
+    "one_liner": "All-in-one productivity platform combining tasks, docs, goals, and time tracking.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key"
+    ],
+    "self_serve": "self-serve-free",
+    "self_serve_detail": "A non-expiring personal API token is generated free from account Settings, available on ClickUp's Free Forever plan.",
+    "api_surface": "REST API v2 covering spaces, folders, lists, tasks, docs, time tracking; reasonably well documented.",
+    "has_mcp": "true",
+    "mcp_detail": "Official MCP documentation on developer.clickup.com.",
+    "buildability_verdict": "ready-today",
+    "main_blocker": "none",
+    "evidence_url": "https://developer.clickup.com/docs/authentication",
+    "confidence": "high"
+  },
+  {
+    "id": 78,
+    "name": "Coda",
+    "category": "Productivity and Project Management",
+    "one_liner": "Doc-based platform blending documents, spreadsheets, and mini-apps.",
+    "auth_methods": [
+      "API Key",
+      "OAuth2"
+    ],
+    "self_serve": "self-serve-free",
+    "self_serve_detail": "A bearer API token can be generated free from any Coda account (including free tier); OAuth2 relevant only for distributable Packs.",
+    "api_surface": "REST API (docs/tables/rows) moderately broad but simpler than peers; deeper integrations need the separate Pack SDK.",
+    "has_mcp": "unclear",
+    "mcp_detail": "Only community-maintained MCP servers found, no official one identified.",
+    "buildability_verdict": "buildable-with-caveats",
+    "main_blocker": "No official Coda-maintained MCP server found, only community ones",
+    "evidence_url": "https://coda.io/packs/build/latest/reference/sdk/core/interfaces/CodaApiBearerTokenAuthentication/",
+    "confidence": "medium"
+  },
+  {
+    "id": 79,
+    "name": "Smartsheet",
+    "category": "Productivity and Project Management",
+    "one_liner": "Enterprise work management and automation platform built on spreadsheet-like sheets.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key"
+    ],
+    "self_serve": "paid-plan-required",
+    "self_serve_detail": "API access (and token/OAuth generation) is restricted to Business, Enterprise, or Advanced Work Management plans, not available on free or Pro tiers.",
+    "api_surface": "Mature REST API with an OpenAPI spec covering sheets, rows, columns, discussions, webhooks; well documented.",
+    "has_mcp": "true",
+    "mcp_detail": "Official MCP documentation at developers.smartsheet.com/ai-mcp.",
+    "buildability_verdict": "buildable-with-caveats",
+    "main_blocker": "API access gated behind Business/Enterprise-tier paid plans",
+    "evidence_url": "https://developers.smartsheet.com/api/smartsheet/guides/basics/authentication",
+    "confidence": "medium"
+  },
+  {
+    "id": 80,
+    "name": "Harvest",
+    "category": "Productivity and Project Management",
+    "one_liner": "Time tracking and invoicing software for professional services and agencies.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key"
+    ],
+    "self_serve": "self-serve-free",
+    "self_serve_detail": "Harvest's Free Forever plan (1 person, 2 projects) includes full API access, with a Personal Access Token generated instantly from Harvest ID.",
+    "api_surface": "REST API v2 covering time entries, projects, clients, invoices, reports; clearly documented with stated rate limits.",
+    "has_mcp": "true",
+    "mcp_detail": "Support article documents an official 'Harvest MCP'.",
+    "buildability_verdict": "ready-today",
+    "main_blocker": "none",
+    "evidence_url": "https://help.getharvest.com/api-v2/authentication-api/authentication/authentication/",
+    "confidence": "high"
+  },
+  {
+    "id": 81,
+    "name": "Stripe",
+    "category": "Finance and Fintech",
+    "one_liner": "Payment processing platform providing APIs for accepting payments, managing subscriptions, billing, and money movement.",
+    "auth_methods": [
+      "API Key",
+      "OAuth2"
+    ],
+    "self_serve": "self-serve-free",
+    "self_serve_detail": "Anyone can sign up instantly and get test-mode API keys with full sandbox access; live-mode payments require standard business/identity verification but no gatekeeping approval to start building.",
+    "api_surface": "Extensive REST API covering payments, customers, subscriptions, invoices, Connect, Treasury; SDKs in 8+ languages, OpenAPI spec, best-in-class documentation.",
+    "has_mcp": "true",
+    "mcp_detail": "Official Stripe MCP server.",
+    "buildability_verdict": "ready-today",
+    "main_blocker": "none",
+    "evidence_url": "https://docs.stripe.com/api/authentication",
+    "confidence": "high"
+  },
+  {
+    "id": 82,
+    "name": "Plaid",
+    "category": "Finance and Fintech",
+    "one_liner": "API platform that connects apps to users' bank accounts for authentication, transactions, balances, and financial data.",
+    "auth_methods": [
+      "API Key"
+    ],
+    "self_serve": "approval-required",
+    "self_serve_detail": "Client_id/secret credentials for Sandbox are available immediately after signup, but moving to Production requires explicitly requesting and being approved for Production API access.",
+    "api_surface": "Broad REST API spanning Auth, Balance, Transactions, Identity, Investments, Liabilities, Transfer, KYC/fraud products; very well documented.",
+    "has_mcp": "true",
+    "mcp_detail": "Official Plaid MCP server.",
+    "buildability_verdict": "buildable-with-caveats",
+    "main_blocker": "Production access requires Plaid approval after sandbox development",
+    "evidence_url": "https://plaid.com/docs/api/",
+    "confidence": "high"
+  },
+  {
+    "id": 83,
+    "name": "Binance",
+    "category": "Finance and Fintech",
+    "one_liner": "Cryptocurrency exchange offering APIs for spot/futures trading, market data, and account/wallet management.",
+    "auth_methods": [
+      "API Key"
+    ],
+    "self_serve": "self-serve-free",
+    "self_serve_detail": "API keys (HMAC, Ed25519, or RSA) can be generated instantly for market data and account access, though identity verification (KYC) and explicitly enabling trading permissions are required before placing trades.",
+    "api_surface": "Large REST + WebSocket API surface (Spot, Margin, Futures, Wallet, Staking, Convert), authenticated via header key; officially documented on GitHub, thorough though split across many product-specific pages.",
+    "has_mcp": "unclear",
+    "mcp_detail": "No single official/dominant MCP server; only fragmented community implementations.",
+    "buildability_verdict": "buildable-with-caveats",
+    "main_blocker": "No single official/dominant MCP server; only fragmented community implementations found",
+    "evidence_url": "https://github.com/binance/binance-spot-api-docs/blob/master/rest-api.md",
+    "confidence": "medium"
+  },
+  {
+    "id": 84,
+    "name": "Paygent Connect",
+    "category": "Finance and Fintech",
+    "one_liner": "Claimed to be an NMI-powered payment gateway/connector, but no distinct publicly documented product could be verified.",
+    "auth_methods": [
+      "N/A - no public API"
+    ],
+    "self_serve": "not-applicable",
+    "self_serve_detail": "No distinct 'Paygent Connect' product page or developer portal found separate from NMI's own white-label gateway docs; may be an unlisted reseller/white-label brand with no public documentation.",
+    "api_surface": "No public API surface could be found under the 'Paygent Connect' name. NMI itself has public docs, but nothing ties a documented 'Paygent Connect' product to them.",
+    "has_mcp": "false",
+    "mcp_detail": "No MCP found.",
+    "buildability_verdict": "blocked",
+    "main_blocker": "No discoverable public developer documentation for this product name",
+    "evidence_url": "https://docs.nmi.com/",
+    "confidence": "low"
+  },
+  {
+    "id": 85,
+    "name": "iPayX",
+    "category": "Finance and Fintech",
+    "one_liner": "Site metadata describes a FINTRAC-registered FX rate auditing tool comparing bank/card-network FX rates to mid-market rates; no developer API found.",
+    "auth_methods": [
+      "N/A - no public API"
+    ],
+    "self_serve": "not-applicable",
+    "self_serve_detail": "The stated docs URL (ipayx.ai/docs) returns a 404 error; no signup flow, API key mechanism, or auth scheme is publicly visible anywhere on the site.",
+    "api_surface": "No public API documentation exists. Page metadata only describes the product as an 'FX forensic audit layer' with no endpoints, SDKs, or reference material discoverable.",
+    "has_mcp": "false",
+    "mcp_detail": "No MCP found.",
+    "buildability_verdict": "blocked",
+    "main_blocker": "Documentation URL returns 404; no public API surface exists",
+    "evidence_url": "https://ipayx.ai/docs",
+    "confidence": "low"
+  },
+  {
+    "id": 86,
+    "name": "QuickBooks",
+    "category": "Finance and Fintech",
+    "one_liner": "Intuit's accounting/bookkeeping platform with APIs for invoices, customers, payments, and financial reporting.",
+    "auth_methods": [
+      "OAuth2"
+    ],
+    "self_serve": "approval-required",
+    "self_serve_detail": "Developers self-serve into Sandbox instantly (up to 5 auto-provisioned test companies), but moving to Production requires Intuit's formal app assessment (security questionnaire, use-case review, demo), taking roughly 1-3 weeks.",
+    "api_surface": "REST API (QuickBooks Online v3) covering ~30 accounting entities; well documented with SDKs, an OAuth Playground, and reference docs.",
+    "has_mcp": "true",
+    "mcp_detail": "Official QuickBooks MCP support documented by Intuit.",
+    "buildability_verdict": "buildable-with-caveats",
+    "main_blocker": "Production access requires Intuit app assessment (1-3 weeks)",
+    "evidence_url": "https://help.developer.intuit.com/s/topic/0TOG00000004rSyOAI/oauth",
+    "confidence": "high"
+  },
+  {
+    "id": 87,
+    "name": "Xero",
+    "category": "Finance and Fintech",
+    "one_liner": "Cloud accounting software with APIs for invoicing, contacts, bank reconciliation, and payroll.",
+    "auth_methods": [
+      "OAuth2"
+    ],
+    "self_serve": "self-serve-trial",
+    "self_serve_detail": "Any developer can create an app instantly, get a client ID/secret, and connect to a free demo company for full API testing with no approval gate; publishing publicly in the Xero App Store requires a separate review.",
+    "api_surface": "REST API covering Accounting, Payroll, Assets, Projects, Files, Practice Manager; supports Authorization Code+PKCE and Custom Connections; comprehensive documentation.",
+    "has_mcp": "true",
+    "mcp_detail": "Official Xero MCP support documented by Xero.",
+    "buildability_verdict": "ready-today",
+    "main_blocker": "none",
+    "evidence_url": "https://developer.xero.com/documentation/guides/oauth2/overview/",
+    "confidence": "high"
+  },
+  {
+    "id": 88,
+    "name": "Brex",
+    "category": "Finance and Fintech",
+    "one_liner": "Corporate card and spend management platform with APIs for expenses, cards, transactions, and bill pay.",
+    "auth_methods": [
+      "API Key",
+      "OAuth2"
+    ],
+    "self_serve": "approval-required",
+    "self_serve_detail": "Personal API tokens require already being a Brex customer with an Account Admin or Card Admin role; the OAuth2 partner flow additionally requires being a registered, approved Brex partner.",
+    "api_surface": "REST API covering Team/Users, Cards, Expenses, Transactions, Budgets, Bill Pay; documented with guides and a FAQ, though the OAuth partner integration path is gated behind a partnership relationship.",
+    "has_mcp": "true",
+    "mcp_detail": "Official Brex MCP support documented by Brex.",
+    "buildability_verdict": "buildable-with-caveats",
+    "main_blocker": "Requires existing Brex customer admin account or approved partner status",
+    "evidence_url": "https://developer.brex.com/guides/partner_authentication",
+    "confidence": "high"
+  },
+  {
+    "id": 89,
+    "name": "Ramp",
+    "category": "Finance and Fintech",
+    "one_liner": "Corporate card and spend management platform with a developer API for cards, transactions, bill pay, and accounting sync.",
+    "auth_methods": [
+      "OAuth2"
+    ],
+    "self_serve": "approval-required",
+    "self_serve_detail": "Creating a developer app and obtaining OAuth2 client credentials requires being logged in as a Ramp customer with an Admin or Business Owner role; a separate sandbox app/credentials must also be created for testing.",
+    "api_surface": "REST API covering cards, transactions, bill pay, reimbursements, accounting, users; documented with a scoped OAuth2 model and dedicated sandbox environment.",
+    "has_mcp": "true",
+    "mcp_detail": "Official Ramp MCP support documented by Ramp.",
+    "buildability_verdict": "buildable-with-caveats",
+    "main_blocker": "Requires being a Ramp customer with Admin/Business Owner role",
+    "evidence_url": "https://docs.ramp.com/developer-api/v1/authorization/oauth",
+    "confidence": "high"
+  },
+  {
+    "id": 90,
+    "name": "PitchBook",
+    "category": "Finance and Fintech",
+    "one_liner": "Private capital markets research platform providing data on companies, deals, investors, and funds.",
+    "auth_methods": [
+      "Other"
+    ],
+    "self_serve": "partner-gated",
+    "self_serve_detail": "The API is a separate paid offering requiring a standalone contract; sandbox keys and API access must be requested through an existing PitchBook account manager, with no public self-serve signup.",
+    "api_surface": "No public endpoint reference, SDKs, changelog, or interactive explorer exist; documentation is only visible to contracted clients. The MCP-based 'Premium Connector' likewise requires an existing PitchBook license.",
+    "has_mcp": "true",
+    "mcp_detail": "MCP-based 'Premium Connector' exists but requires an existing PitchBook license and SSO login.",
+    "buildability_verdict": "blocked",
+    "main_blocker": "Requires existing paid PitchBook license plus separate API contract",
+    "evidence_url": "https://pitchbook.com/help/PitchBook-api",
+    "confidence": "medium"
+  },
+  {
+    "id": 91,
+    "name": "NotebookLM",
+    "category": "AI, Research and Media-native",
+    "one_liner": "AI-powered research and note-taking assistant that synthesizes answers and audio overviews from user-uploaded source documents.",
+    "auth_methods": [
+      "OAuth2"
+    ],
+    "self_serve": "approval-required",
+    "self_serve_detail": "The consumer NotebookLM product has no public API at all; programmatic access only exists via 'Gemini Notebook Enterprise' (formerly NotebookLM Enterprise), a Pre-GA preview gated behind a Google Cloud enterprise license and IAM role.",
+    "api_surface": "REST API under Google Cloud covering notebook CRUD, data source management, sharing/ACLs, audio-overview generation; documented but explicitly Pre-GA/Preview and licensed-enterprise-only, not the mainstream consumer product.",
+    "has_mcp": "unclear",
+    "mcp_detail": "Unclear — not established for the consumer product.",
+    "buildability_verdict": "blocked",
+    "main_blocker": "Consumer product has no public API; enterprise API is Pre-GA and license-gated",
+    "evidence_url": "https://docs.cloud.google.com/gemini/enterprise/notebooklm-enterprise/docs/api-notebooks",
+    "confidence": "high"
+  },
+  {
+    "id": 92,
+    "name": "Otter AI",
+    "category": "AI, Research and Media-native",
+    "one_liner": "AI meeting assistant that records, transcribes, and summarizes conversations in real time.",
+    "auth_methods": [
+      "API Key",
+      "OAuth2"
+    ],
+    "self_serve": "paid-plan-required",
+    "self_serve_detail": "The Otter.ai Public API and Developer tab for creating API keys is gated to Business/Enterprise plan customers, not open to free-tier users.",
+    "api_surface": "REST API (Otter Connect API v2) covering transcript/speech retrieval with cursor-based pagination and published rate limits; clear but narrower documentation than larger SaaS APIs.",
+    "has_mcp": "true",
+    "mcp_detail": "Help center documents an MCP server per the hint provided.",
+    "buildability_verdict": "buildable-with-caveats",
+    "main_blocker": "API access requires a paid (Business/Enterprise) plan",
+    "evidence_url": "https://help.otter.ai/hc/en-us/articles/36130822688279-Otter-ai-Public-API",
+    "confidence": "medium"
+  },
+  {
+    "id": 93,
+    "name": "Fathom",
+    "category": "AI, Research and Media-native",
+    "one_liner": "AI notetaker that records, transcribes, and summarizes video meetings with action items.",
+    "auth_methods": [
+      "API Key",
+      "OAuth2"
+    ],
+    "self_serve": "self-serve-free",
+    "self_serve_detail": "Fathom's Developer Hub lets anyone generate an API key and make a first call within minutes, no approval step for basic API-key usage.",
+    "api_surface": "REST API with TypeScript and Python SDKs, webhook support, endpoints for meeting summaries, transcripts, action items; well-documented Developer Hub with quickstart.",
+    "has_mcp": "true",
+    "mcp_detail": "Official MCP support referenced in developer hub.",
+    "buildability_verdict": "ready-today",
+    "main_blocker": "none",
+    "evidence_url": "https://developers.fathom.ai/",
+    "confidence": "high"
+  },
+  {
+    "id": 94,
+    "name": "Consensus",
+    "category": "AI, Research and Media-native",
+    "one_liner": "AI-powered search engine that finds and summarizes findings from peer-reviewed academic research papers.",
+    "auth_methods": [
+      "OAuth2",
+      "Token"
+    ],
+    "self_serve": "self-serve-free",
+    "self_serve_detail": "Public MCP server (mcp.consensus.app/mcp) connectable via OAuth from Claude/ChatGPT/Cursor with a free tier (3 papers/search, unlimited monthly searches), no approval gate; bearer-token 'enterprise' tier for higher limits.",
+    "api_surface": "No traditional public REST/GraphQL API for developers; access is exposed primarily as an MCP server rather than a conventional documented REST API, limiting integration to MCP-compatible clients.",
+    "has_mcp": "true",
+    "mcp_detail": "Access is MCP-first per docs.consensus.app/docs/mcp.",
+    "buildability_verdict": "buildable-with-caveats",
+    "main_blocker": "Access is MCP-only, not a general REST/GraphQL developer API",
+    "evidence_url": "https://docs.consensus.app/docs/mcp",
+    "confidence": "medium"
+  },
+  {
+    "id": 95,
+    "name": "Reducto",
+    "category": "AI, Research and Media-native",
+    "one_liner": "Document parsing and extraction platform that converts unstructured PDFs, images, and spreadsheets into structured, LLM-ready data.",
+    "auth_methods": [
+      "API Key"
+    ],
+    "self_serve": "self-serve-free",
+    "self_serve_detail": "Users can sign up for a free account and generate an API key immediately, with a documented quickstart to parse a first document within 5 minutes.",
+    "api_surface": "REST API (with Python, Node.js, Go SDKs) covering document parsing to structured JSON, schema-based extraction, NL document splitting, PDF/DOCX editing; documentation structured with an llms.txt index.",
+    "has_mcp": "unclear",
+    "mcp_detail": "Not confirmed either way.",
+    "buildability_verdict": "ready-today",
+    "main_blocker": "none",
+    "evidence_url": "https://docs.reducto.ai/",
+    "confidence": "medium"
+  },
+  {
+    "id": 96,
+    "name": "Devin",
+    "category": "AI, Research and Media-native",
+    "one_liner": "Autonomous AI software engineer that can plan, write, test, and ship code in its own sandboxed dev environment.",
+    "auth_methods": [
+      "API Key",
+      "Token"
+    ],
+    "self_serve": "paid-plan-required",
+    "self_serve_detail": "Devin's API and MCP server require a 'service user' API key generated from account settings; Devin is a paid product with no meaningful free public API tier.",
+    "api_surface": "Official REST API plus an official MCP server (mcp.devin.ai) offering session management, playbooks, knowledge base, scheduling; detailed developer-oriented documentation.",
+    "has_mcp": "true",
+    "mcp_detail": "Official MCP server at mcp.devin.ai per docs.devin.ai.",
+    "buildability_verdict": "buildable-with-caveats",
+    "main_blocker": "Requires a paid Devin account/service-user key, no free tier",
+    "evidence_url": "https://docs.devin.ai/work-with-devin/devin-mcp",
+    "confidence": "high"
+  },
+  {
+    "id": 97,
+    "name": "higgsfield",
+    "category": "AI, Research and Media-native",
+    "one_liner": "Generative media platform and CLI for creating AI images, video, audio, and 3D content across 30+ models.",
+    "auth_methods": [
+      "API Key"
+    ],
+    "self_serve": "self-serve-trial",
+    "self_serve_detail": "Higgsfield Cloud lets users self-serve create API key ID/secret credentials with no approval gate mentioned, though usage is metered/credit-based so free usage is limited.",
+    "api_surface": "Single async REST API pattern (submit -> poll/webhook) fronting 30+ models for image/video/audio/3D generation, plus an official CLI and Node.js/TypeScript SDK.",
+    "has_mcp": "unclear",
+    "mcp_detail": "Not confirmed either way.",
+    "buildability_verdict": "ready-today",
+    "main_blocker": "none",
+    "evidence_url": "https://docs.higgsfield.ai/docs",
+    "confidence": "medium"
+  },
+  {
+    "id": 98,
+    "name": "Mermaid CLI",
+    "category": "AI, Research and Media-native",
+    "one_liner": "Open-source command-line tool that renders Mermaid diagram definitions into SVG, PNG, or PDF images.",
+    "auth_methods": [
+      "N/A - no public API"
+    ],
+    "self_serve": "self-serve-free",
+    "self_serve_detail": "Not a hosted SaaS product but a free, open-source npm package/CLI that anyone can install and run locally with no account, key, or auth of any kind.",
+    "api_surface": "No hosted REST/GraphQL API; a local CLI/Node API for rendering diagrams, plus a related third-party hosted service (mermaid.ink) with an unauthenticated HTTP endpoint. Fundamentally a different integration model (local binary) than the rest of this dataset.",
+    "has_mcp": "unclear",
+    "mcp_detail": "Not confirmed either way.",
+    "buildability_verdict": "buildable-with-caveats",
+    "main_blocker": "Not a hosted API/SaaS — it's a local open-source CLI tool",
+    "evidence_url": "https://github.com/mermaid-js/mermaid-cli",
+    "confidence": "high"
+  },
+  {
+    "id": 99,
+    "name": "YouTube Transcript",
+    "category": "AI, Research and Media-native",
+    "one_liner": "Third-party REST API (TranscriptAPI.com) that extracts transcripts, search, channel, and playlist data from YouTube videos.",
+    "auth_methods": [
+      "API Key",
+      "Token"
+    ],
+    "self_serve": "self-serve-trial",
+    "self_serve_detail": "An independent third-party product (not affiliated with YouTube/Google) offering self-serve signup and API-key generation, with an interactive Swagger reference; being a small third-party vendor, reliability/longevity is a caveat versus an official YouTube API.",
+    "api_surface": "REST API covering transcript extraction, video search, channel browsing, playlists, with Bearer-token auth and interactive Swagger UI; also exposes an MCP endpoint.",
+    "has_mcp": "true",
+    "mcp_detail": "Exposes an MCP endpoint for ChatGPT/Claude per vendor docs.",
+    "buildability_verdict": "buildable-with-caveats",
+    "main_blocker": "Unofficial third-party wrapper around YouTube data, not an official API",
+    "evidence_url": "https://transcriptapi.com/docs/",
+    "confidence": "medium"
+  },
+  {
+    "id": 100,
+    "name": "Grain",
+    "category": "AI, Research and Media-native",
+    "one_liner": "AI meeting recorder that captures video calls and generates transcripts, notes, and highlight clips.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key",
+      "Token"
+    ],
+    "self_serve": "self-serve-free",
+    "self_serve_detail": "Users can generate Personal Access Tokens or Workspace Access Tokens directly from account/workspace settings, plus a full OAuth2 (PKCE) flow, with no explicit approval gate for basic token creation.",
+    "api_surface": "REST API (versioned via header) covering recordings, transcripts, AI notes/action items, participants, tags, teams, meeting types, sharing controls, webhooks; solid, moderately broad coverage.",
+    "has_mcp": "unclear",
+    "mcp_detail": "Not confirmed either way.",
+    "buildability_verdict": "ready-today",
+    "main_blocker": "none",
+    "evidence_url": "https://developers.grain.com/",
+    "confidence": "medium"
+  }
+]

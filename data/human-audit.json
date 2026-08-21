@@ -1,0 +1,68 @@
+[
+  {
+    "name": "Stripe",
+    "claim": "API Key (HTTP Basic Auth) + OAuth2; free test-mode key with no approval",
+    "result": "hit",
+    "note": "docs.stripe.com/api/authentication confirms Basic Auth with the API key as username, restricted keys, and instant test-mode access — exact match."
+  },
+  {
+    "name": "iPayX",
+    "claim": "No public API; docs URL returns 404",
+    "result": "hit",
+    "note": "ipayx.ai/docs is a genuine 404 error page. Only SEO meta tags describe the product; no real documentation exists anywhere on the site."
+  },
+  {
+    "name": "NotebookLM",
+    "claim": "Blocked — consumer product has no API; enterprise API is Pre-GA and license-gated",
+    "result": "hit",
+    "note": "Google's own docs confirm 'Pre-GA Offerings Terms' and a Gemini Notebook Enterprise license requirement, with no free consumer API mentioned anywhere."
+  },
+  {
+    "name": "PitchBook",
+    "claim": "Blocked — partner-gated, no public self-serve docs",
+    "result": "hit",
+    "note": "The cited help page itself returned HTTP 403 Forbidden when fetched with no session — about as direct a confirmation of \"gated\" as a page can give."
+  },
+  {
+    "name": "MrScraper",
+    "claim": "has_mcp: false",
+    "result": "miss",
+    "note": "docs.mrscraper.com has a documented MCP Server section (\"Let AI agents fetch and extract web data through MCP\"). The agent missed it — corrected to true."
+  },
+  {
+    "name": "Consensus",
+    "claim": "Buildable-with-caveats — MCP-first access, no general REST API, free tier",
+    "result": "hit",
+    "note": "Confirmed and reinforced: a REST API is referenced but gated behind \"contact Consensus for enterprise API access,\" while the MCP server is the actual free, self-serve path."
+  },
+  {
+    "name": "Slack",
+    "claim": "self-serve-free, OAuth2, install to own workspace instantly",
+    "result": "partial",
+    "note": "api.slack.com/authentication 302-redirects to docs.slack.dev — auth methods confirmed there, but the specific \"free instant install\" claim isn't on that literal evidence URL."
+  },
+  {
+    "name": "GitHub",
+    "claim": "self-serve-free PAT generation, multiple auth methods",
+    "result": "partial",
+    "note": "All five listed auth methods (PAT, GitHub App tokens, OAuth, GITHUB_TOKEN, Basic) check out exactly. \"Instant, no-approval\" is a reasonable inference but isn't stated on this specific page."
+  },
+  {
+    "name": "Notion",
+    "claim": "self-serve-free, bearer token / PAT / OAuth2",
+    "result": "partial",
+    "note": "All three auth methods confirmed verbatim. The free/no-approval self-serve claim lives on a different onboarding page, not this authentication page."
+  },
+  {
+    "name": "Waterfall.io",
+    "claim": "self-serve-trial, x-api-key header auth, no MCP",
+    "result": "partial",
+    "note": "API-key auth confirmed. The 14-day trial and automatic key issuance aren't stated on this introduction page — plausible but unverified from this specific URL."
+  },
+  {
+    "name": "Binance",
+    "claim": "self-serve-free API keys, MCP status unclear",
+    "result": "inconclusive",
+    "note": "The GitHub-hosted docs page only rendered navigation chrome, not file content, on manual fetch — a tooling limitation, not a data finding. Flagged rather than guessed."
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "name": "fanbasis",
+    "text": " — Pass 1 called it <b>blocked</b> (\"no verifiable public API/auth documentation found\") after hitting login walls and 404s. It's a moving target: the company rebranded to \"Commas\" and opened its docs publicly during the same research window. The verification pass caught it and corrected the record to self-serve-free with a beta MCP server. Lesson: for fast-moving startups, \"blocked as of the page I fetched\" can go stale within days."
+  },
+  {
+    "name": "Podio &amp; Zendesk",
+    "text": " — Pass 1 marked <code>has_mcp: true</code> for both while its own <code>mcp_detail</code> field said, in the same breath, that no official server exists yet (Zendesk's was only announced; Podio's is third-party only). A self-contradiction the first pass didn't catch itself &mdash; the verification pass did, downgrading both to \"unclear.\""
+  },
+  {
+    "name": "WooCommerce &amp; Magento",
+    "text": " — Both were tagged with OAuth2 in the auth list. Their actual REST APIs use OAuth 1.0a, a meaningfully different (and older) protocol. An easy mistake to make from a habit of assuming \"REST API + third-party apps\" implies OAuth2 &mdash; the verification pass caught the version number was wrong on both."
+  },
+  {
+    "name": "Help Scout",
+    "text": " — Pass 1 listed OAuth2, Basic Auth, and API Key as all valid for the Mailbox API, and called the MCP server \"GA.\" The cited page documents OAuth2 only, and the MCP hostname is literally <code>mcp-beta.helpscout.net</code> &mdash; still beta, not general availability."
+  },
+  {
+    "name": "Threads (Meta)",
+    "text": " — The evidence URL cited was a documentation table-of-contents page with no actual content on auth, verification, or review requirements. The claims in the record may well be correct (they're consistent with how Meta gates its other APIs), but this particular citation didn't support them &mdash; a reminder that a plausible-sounding claim still needs a URL that actually says it."
+  }
+]
